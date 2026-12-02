@@ -51,11 +51,11 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 .scene-ball.visible .ball-shadow{animation:shadowLand 2.25s cubic-bezier(.24,.55,.35,1) forwards}
 .ball-jumper{position:relative;width:100%;height:100%;transform:translate3d(0,-170vh,0) scale(.7);transform-origin:50% 94%}
 .scene-ball.visible .ball-jumper{animation:bounceLand 2.25s both}
-.ball{position:relative;display:block;margin:0;width:100%;height:100%;border:2px solid #121e2d;border-radius:50%;padding:0;overflow:hidden;isolation:isolate;cursor:pointer;box-shadow:inset -15px -13px 21px #0814268c,inset 7px 9px 12px #fff6,2px 8px 9px #07122288;transform:rotate(-32deg);transition:filter .2s}
+.ball{position:relative;display:block;margin:0;width:100%;height:100%;border:2px solid #121e2d;border-radius:50%;padding:0;overflow:hidden;isolation:isolate;cursor:pointer;background:linear-gradient(to bottom,#ff9290 0%,#fa4b52 27%,#d62739 46%,#131e2b 47%,#111b25 54%,#f8fcff 55%,#e3edfb 75%,#a9bed5 100%);box-shadow:inset -15px -13px 21px #0814268c,inset 7px 9px 12px #fff6,2px 8px 9px #07122288;transform:rotate(-32deg);transition:filter .2s}
 .ball:hover{scale:1;filter:brightness(1.12)}
 .ball:active{filter:brightness(.9)}
 .scene-ball.visible .ball{animation:ballTumble 2.25s both}
-.ball:before{content:"";position:absolute;inset:0;z-index:-2;border-radius:50%;background:linear-gradient(to bottom,#ff9290 0%,#fa4b52 27%,#d62739 46%,#131e2b 47%,#111b25 54%,#f8fcff 55%,#e3edfb 75%,#a9bed5 100%)}
+.scene-ball .ball:before{content:none}
 .ball:after{content:"";position:absolute;top:46%;left:0;width:100%;height:9%;background:#111927;transform:none;border-radius:0;box-shadow:none}
 .ball-button{position:absolute;z-index:2;top:50%;left:50%;width:31%;height:31%;border-radius:50%;transform:translate(-50%,-50%);border:clamp(4px,.65vw,8px) solid #14212c;background:radial-gradient(circle at 35% 30%,#fff 0%,#e8f4ff 43%,#9caec4 100%);box-shadow:0 2px 4px #0009,inset 0 0 0 2px #e0ecff}
 .ball-gloss{position:absolute;z-index:3;pointer-events:none;top:8%;left:15%;width:37%;height:18%;border-radius:50%;transform:rotate(-27deg);background:radial-gradient(ellipse,#ffffffa8,transparent 72%);filter:blur(2px)}
