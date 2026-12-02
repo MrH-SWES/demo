@@ -11,6 +11,23 @@ function setup(){
  Logger.log('PRIVATE RESPONSE SHEET: https://docs.google.com/spreadsheets/d/'+id+'/edit');
 }
 function doGet(){return HtmlService.createHtmlOutputFromFile('Index').setTitle("Maisy's birthday RSVP").addMetaTag('viewport','width=device-width, initial-scale=1');}
+/**
+ * Accepts a plain HTML form POST from GitHub Pages into a hidden iframe.
+ * This avoids fetch/CORS and lets the RSVP dialog remain over the video.
+ * The response sends only a success/failure receipt to the invitation page.
+ */
+function doPost(e){
+  const requestId=String(e&&e.parameter&&e.parameter.requestId||'').slice(0,100);
+  let ok=false;
+  try{const result=submitRSVP(e&&e.parameter||{});ok=!!(result&&result.ok);}
+  catch(err){console.error('RSVP save failed: '+String(err));}
+  const receipt=JSON.stringify({type:'maisy-rsvp-receipt',requestId:requestId,ok:ok});
+  const html='<!doctype html><html><head><meta charset="utf-8"></head><body><script>'+
+    'window.parent.postMessage('+receipt+', "https://mrh-swes.github.io");'+
+    '</'+'script><p>'+(ok?'RSVP saved.':'Unable to save RSVP. Please return to the invitation and retry.')+'</p></body></html>';
+  return HtmlService.createHtmlOutput(html)
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
 function submitRSVP(data){
  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid request.');
  const parent=clean_(data.parent,100),child=clean_(data.classmate,100),pokemon=clean_(data.pokemon||'',80);
