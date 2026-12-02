@@ -10,7 +10,26 @@ function setup(){
  }
  Logger.log('PRIVATE RESPONSE SHEET: https://docs.google.com/spreadsheets/d/'+id+'/edit');
 }
-function doGet(){return HtmlService.createHtmlOutputFromFile('Index').setTitle("Maisy's birthday RSVP").addMetaTag('viewport','width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);}
+function doGet(e){
+ const p=e&&e.parameter||{};
+ if(p.receipt){
+  const cb=String(p.callback||'');
+  if(!/^rsvpReceipt_[a-zA-Z0-9_]{8,100}$/.test(cb))return ContentService.createTextOutput('Invalid callback.');
+  const id=String(p.receipt||'');
+  if(!/^[a-zA-Z0-9_-]{16,100}$/.test(id))return ContentService.createTextOutput('Invalid receipt.');
+  const saved=CacheService.getScriptCache().get('rsvp_'+id)==='saved';
+  return ContentService.createTextOutput(cb+'('+JSON.stringify({saved:saved})+');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+ }
+ return HtmlService.createHtmlOutputFromFile('Index').setTitle("Maisy's birthday RSVP").addMetaTag('viewport','width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+/** Browser-safe submission from the original GitHub Pages form (no iframe / no PII in query string). */
+function doPost(e){
+ const p=e&&e.parameter||{},receipt=String(p.receipt||'');
+ if(!/^[a-zA-Z0-9_-]{16,100}$/.test(receipt))return ContentService.createTextOutput('Invalid receipt.');
+ const result=submitRSVP({parent:p.parent,classmate:p.classmate,adults:p.adults,children:p.children,pokemon:p.pokemon});
+ if(result&&result.ok)CacheService.getScriptCache().put('rsvp_'+receipt,'saved',600);
+ return ContentService.createTextOutput(result&&result.ok?'OK':'Not saved');
+}
 function submitRSVP(data){
  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid request.');
  const parent=clean_(data.parent,100),child=clean_(data.classmate,100),pokemon=clean_(data.pokemon||'',80);
