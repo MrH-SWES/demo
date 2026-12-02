@@ -75,6 +75,24 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 @media(max-width:900px){.scene-ball{width:clamp(47px,7.4vw,76px);left:54%;bottom:7%}.ball span{font-size:clamp(12px,1.7vw,18px)}.ball-shadow{filter:blur(3px)}}
 @media(max-aspect-ratio:7/9){.scene-ball{left:55%;bottom:7%;width:clamp(44px,9vw,72px)}}
 @media(prefers-reduced-motion:reduce){.scene-ball.visible .ball-jumper,.scene-ball.visible .ball,.scene-ball.visible .ball-shadow,.scene-ball.visible .ball span{animation:none;transform:none}.scene-ball.visible .ball-shadow{opacity:.7;transform:scale(1)}.scene-ball.visible .ball span{opacity:1;transform:translate(-50%,-50%) rotate(-5deg)}}
+
+/* Pokémon GO reference: lacquer-red top, neutral white bottom, metallic catch. */
+.scene-ball .ball{
+  background:linear-gradient(to bottom,
+    #fc3739 0%,#e71119 17%,#dc0711 34%,#b9000a 45%,
+    #171717 45.5%,#101010 54.5%,
+    #ffffff 55%,#ffffff 68%,#f6f6f6 79%,#dbdcdf 93%,#bec1c6 100%);
+  border:2px solid #1b1b1b;
+  box-shadow:inset -11px -10px 15px #0004,inset 5px 8px 9px #ffffff57,0 6px 9px #0006;
+}
+.scene-ball .ball:after{top:45.5%;height:9%;background:#131313}
+.scene-ball .ball-button{
+  width:31%;height:31%;border:clamp(4px,.65vw,8px) solid #151515;
+  background:radial-gradient(circle at 35% 29%,#fafafa 0%,#e5e7eb 28%,#b3bbc4 63%,#7e8793 100%);
+  box-shadow:0 1px 3px #0009,inset 0 0 0 2px #e7ebef,inset -3px -3px 5px #7b8594;
+}
+.scene-ball .ball-gloss{top:6%;left:14%;width:48%;height:21%;background:radial-gradient(ellipse,#ffffff87,transparent 72%);filter:blur(4px)}
+.scene-ball .ball span{top:77%;color:#ffe23c;text-shadow:1px 2px #15346e}
 </style></head>
 <body><main><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span>RSVP</span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div></div><div class="status" id="status" role="status" hidden></div></main>
 <div class="scrim" id="scrim" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
