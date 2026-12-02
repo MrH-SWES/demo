@@ -188,6 +188,16 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
  .portrait-info .time{font-size:clamp(18px,4.6vw,29px);font-weight:800;margin-top:8px}
  .portrait-info .address{font-size:clamp(17px,4.5vw,27px);font-weight:750;margin-top:10px;color:#eef4ff}
 }
+
+/* The Apps Script form runs inside the RSVP popup; video keeps playing. */
+.rsvp-frame{display:none;width:100%;height:min(75dvh,660px);min-height:380px;border:0;background:#102b60;border-radius:14px}
+.scrim.connected .dialog{padding:10px;width:min(520px,100%);background:#102b60;border-color:#2354a6}
+.scrim.connected #formArea,.scrim.connected #confirm{display:none!important}
+.scrim.connected .rsvp-frame{display:block}
+.scrim.connected .close{z-index:4;top:12px;right:12px;box-shadow:0 2px 9px #0007}
+.scrim.connected .rsvp-alt{display:block}
+.rsvp-alt{display:none;text-align:center;padding:8px 42px 4px;color:#e6f0ff;font-size:12px}
+.rsvp-alt a{color:#ffdb43}
 </style></head>
 <body><main><header class="portrait-heading"><div class="eyebrow">You're invited!</div><h1>Maisy's 5th Birthday Party!</h1></header><div class="portrait-info"><div class="date">Saturday, January 9, 2027</div><div class="time">1:00–3:00 PM</div><div class="address">6466 Central Ave</div></div><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span aria-hidden="true"><b>R</b><b>S</b><b>V</b><b>P</b></span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div></div><div class="status" id="status" role="status" hidden></div></main>
 <div class="scrim" id="scrim" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
@@ -197,12 +207,13 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 <div class="counts"><label>How many grown-ups?<input type="number" name="adults" min="0" max="20" value="1" required></label><label>How many kids?<input type="number" name="children" min="0" max="20" value="1" required></label></div>
 <p class="note">Include yourself and your child in the totals.</p><label>Favorite Pokémon<input name="pokemon" id="pokemon" maxlength="80"  autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches"></label>
 <div class="matches" id="matches" role="listbox" hidden></div><button type="submit" class="send" id="send">Count us in!</button><p class="notice" id="notice" role="status" hidden></p></form></div>
+<iframe class="rsvp-frame" id="rsvpFrame" title="Maisy's birthday RSVP form" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-write"></iframe><div class="rsvp-alt" id="rsvpAlt">Having trouble with the form? <a id="rsvpExternal" target="_blank" rel="noopener noreferrer">Open RSVP separately</a></div>
 <div id="confirm" class="confirm" role="status"><h2>You're on the guest list!</h2><p>We can't wait to celebrate on January 9!</p><button class="send" type="button" id="done">Back to the Pokémon</button></div></section></div>
 <script>
 'use strict';
 // Configure the published Apps Script invitation form URL after deployment.
 // A blank URL leaves the RSVP as a non-submitting preview.
-const RSVP_FORM_URL='';
+const RSVP_FORM_URL=''; // Paste the deployed Google Apps Script /exec URL here after testing.
 const by=id=>document.getElementById(id),intro=by('intro'),loop=by('loop'),shell=by('shell');
 let revealed=false,loopStarted=false,previousFocus=null,lastLoopTime=0;
 function reveal(){if(revealed)return;revealed=true;by('ballWrap').classList.add('visible');}
@@ -215,8 +226,23 @@ loop.addEventListener('error',()=>{status('Loop animation is not available yet. 
 intro.play()?.catch(()=>{status('Tap the scene to start the animation.');});
 shell.addEventListener('click',e=>{if(e.target.closest('#ballWrap'))return;(loopStarted?loop:intro).play().catch(()=>{})});
 
-function openDialog(){previousFocus=document.activeElement;by('scrim').classList.add('open');by('scrim').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';by('parent').focus();}
-function closeDialog(){by('scrim').classList.remove('open');by('scrim').setAttribute('aria-hidden','true');document.body.style.overflow='';(previousFocus||by('open')).focus();}
+function openDialog(){
+ previousFocus=document.activeElement;
+ const url=RSVP_FORM_URL.trim();
+ const isValid=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(url);
+ by('scrim').classList.toggle('connected',isValid);
+ if(isValid){
+   if(by('rsvpFrame').getAttribute('src')!==url)by('rsvpFrame').setAttribute('src',url);
+   by('rsvpExternal').href=url;
+ }else{
+   by('rsvpFrame').removeAttribute('src');
+ }
+ by('scrim').classList.add('open');
+ by('scrim').setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+ (isValid?by('close'):by('parent')).focus();
+}
+function closeDialog(){by('scrim').classList.remove('connected');by('scrim').classList.remove('open');by('scrim').setAttribute('aria-hidden','true');document.body.style.overflow='';(previousFocus||by('open')).focus();}
 by('open').addEventListener('click',openDialog);by('close').addEventListener('click',closeDialog);by('done').addEventListener('click',closeDialog);
 by('scrim').addEventListener('click',e=>{if(e.target===by('scrim'))closeDialog()});
 document.addEventListener('keydown',e=>{if(!by('scrim').classList.contains('open'))return;if(e.key==='Escape')closeDialog();if(e.key==='Tab'){const els=[...by('scrim').querySelectorAll('button:not([disabled]),input:not([disabled])')].filter(el=>el.offsetParent!==null);if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0]?.focus()}}});
@@ -224,5 +250,5 @@ const common='Pikachu,Charizard,Squirtle,Bulbasaur,Ivysaur,Venusaur,Charmander,C
 fetch('https://pokeapi.co/api/v2/pokemon-species?limit=2000').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d?.results)names=[...new Set([...common,...d.results.map(p=>p.name.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' '))])] }).catch(()=>{});
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 by('pokemon').addEventListener('input',()=>{const q=norm(by('pokemon').value);by('matches').replaceChildren();by('matches').hidden=true;by('pokemon').setAttribute('aria-expanded','false');if(q.length<3)return;const options=[...names.filter(s=>norm(s).startsWith(q)),...names.filter(s=>!norm(s).startsWith(q)&&norm(s).includes(q))].slice(0,7);for(const name of options){const b=document.createElement('button');b.type='button';b.role='option';b.textContent=name;b.onclick=()=>{by('pokemon').value=name;by('matches').hidden=true;by('pokemon').setAttribute('aria-expanded','false');by('pokemon').focus()};by('matches').append(b)}by('matches').hidden=!options.length;by('pokemon').setAttribute('aria-expanded',String(!!options.length))});
-by('form').addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(by('form')));const a=Number(data.adults),c=Number(data.children);if(!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>20||c>20||a+c<1){by('notice').textContent='Please check your attendance counts.';by('notice').hidden=false;return}if(!RSVP_FORM_URL){by('notice').textContent='This is the invitation preview. RSVP collection is not connected yet, so your answer has NOT been submitted.';by('notice').hidden=false;return}by('notice').textContent='For a confirmed RSVP, please complete the secure form that opens.';by('notice').hidden=false;window.open(RSVP_FORM_URL,'_blank','noopener,noreferrer')});
+by('form').addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(by('form')));const a=Number(data.adults),c=Number(data.children);if(!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>20||c>20||a+c<1){by('notice').textContent='Please check your attendance counts.';by('notice').hidden=false;return}by('notice').textContent='This is a preview only. The RSVP collector has not been deployed yet, so no response was saved.';by('notice').hidden=false;return});
 </script></body></html>
