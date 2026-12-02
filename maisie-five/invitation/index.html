@@ -41,65 +41,42 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 @media(max-aspect-ratio:7/9){.footer{position:fixed;bottom:max(24px,env(safe-area-inset-bottom))}.top{position:fixed;top:max(16px,env(safe-area-inset-top))}.video-shell{width:100%;aspect-ratio:16/9}.ball-wrap{height:110px}.ball{height:100px;width:100px}.ball span{font-size:28px}.skip{position:fixed;bottom:8px}}
 @media(prefers-reduced-motion:reduce){.ball-wrap.visible,.ball-wrap.visible .ball,.ball-wrap.visible .ball span{animation:none;transform:none}.ball-wrap.visible{opacity:1}}
 
-
-/* The marquee already contains all event details. Keep the video unobstructed. */
-.top,.details{display:none!important}
-.shade{background:linear-gradient(to bottom,transparent 78%,rgba(7,21,40,.24) 100%)}
-.footer{position:absolute;bottom:clamp(2px,1vh,9px);left:50%;right:auto;transform:translateX(-50%);width:105px;gap:0;z-index:4;pointer-events:none}
-.ball-wrap{position:relative;height:clamp(68px,10vw,94px);width:105px;display:flex;justify-content:center;align-items:center}
-.ball{flex:none;width:clamp(66px,9vw,88px);height:clamp(66px,9vw,88px);border-width:4px;box-shadow:inset -6px -5px 10px #0003,0 5px 11px #0009}
-.ball:after{border-width:5px;box-shadow:inset 0 0 0 3px #e1ecfa}
-.ball span{font-size:clamp(19px,2.35vw,25px);-webkit-text-stroke:1.5px #2356ad;text-shadow:1px 2px #142e6b}
-.hint{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;padding:3px 8px;letter-spacing:.08em}
-.ball-wrap.visible + .hint{opacity:0;pointer-events:none}
-@media(max-width:900px) and (orientation:landscape){.footer{bottom:3px}.ball-wrap{height:67px}.ball{width:63px;height:63px}.ball span{font-size:18px}.hint{display:none}}
-@media(max-aspect-ratio:7/9){.footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom))}.ball-wrap{height:76px;width:94px}.ball{width:74px;height:74px}.ball span{font-size:20px}}
-
-
-/* Cinematic player: never crop the actual 16:9 invitation to the browser's viewport. */
-html,body{height:100%;overflow:hidden}
-main{width:100vw;height:100dvh;min-height:0;overflow:hidden}
-.video-shell{width:100%;height:100%;aspect-ratio:auto;max-height:none;background:#06152a}
-.video-shell::before{content:"";position:absolute;inset:-25px;background:url(media/poster.jpg) center/cover no-repeat;filter:blur(28px) brightness(.36);z-index:0}
-.video-shell video{object-fit:contain;z-index:1}
-.shade{z-index:2;background:linear-gradient(transparent 80%,rgba(7,21,40,.1))}
-.skip{display:none!important}
-.launch-gate{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(9px,3vh,18px);padding:24px;text-align:center;background:radial-gradient(ellipse at center,rgba(9,38,81,.80),rgba(4,14,33,.88))}
-.launch-gate[hidden]{display:none}
-.launch-gate h2{font-size:clamp(24px,5vw,42px);line-height:1.08;color:#ffe24d;text-shadow:2px 3px #113b83;margin:0;max-width:550px}
-.launch-gate p{max-width:470px;margin:0;font-size:clamp(13px,2vw,17px);line-height:1.45;color:#edf5ff}
-.launch-gate button{border:3px solid #fff2b5;border-radius:99px;background:linear-gradient(#ffe973,#ffc42e);color:#16366d;padding:12px 30px;box-shadow:0 5px 0 #956d15,0 12px 35px #0008;font-weight:1000;letter-spacing:.05em;font-size:clamp(15px,2vw,20px);min-height:48px}
-.launch-gate small{color:#cfdef7;font-size:12px}
-@media (max-width:900px) and (orientation:landscape){.launch-gate{gap:9px;padding:12px}.launch-gate h2{font-size:clamp(22px,4.1vw,30px)}.launch-gate p{font-size:13px}.launch-gate button{padding:9px 25px;min-height:43px}}
-
-/* A deliberate landscape-first opening on phones; RSVP remains usable upright. */
-.rotate-gate{display:none;position:fixed;inset:0;z-index:12;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 28px;text-align:center;background:radial-gradient(circle at 50% 42%,#2858a3 0,#0c2855 48%,#06142e 100%);color:white;overflow-y:auto}
-.rotate-gate::before{content:"";position:absolute;inset:0;background:url(media/poster.jpg) center/cover;filter:blur(19px) brightness(.24);z-index:-1}
-.rotate-gate h2{font-size:clamp(27px,8vw,43px);line-height:1.06;margin:0;max-width:420px;color:#ffdd42;text-shadow:3px 4px #16438d,-1px -1px #16438d;font-weight:1000}
-.rotate-gate p{max-width:330px;font-size:16px;line-height:1.5;margin:0;color:#f4f8ff}
-.phone-turn{height:125px;width:160px;display:grid;place-items:center;position:relative}
-.phone-shape{position:relative;display:grid;place-items:center;width:67px;height:106px;border:6px solid #f8fcff;border-radius:13px;background:linear-gradient(145deg,#55b7f8,#194990);box-shadow:0 10px 35px #0009;animation:turnPhone 3s ease-in-out infinite}
-.phone-shape::before{content:"";position:absolute;top:4px;width:20px;height:4px;background:#d9edff;border-radius:4px}
-.phone-shape::after{content:"";position:absolute;bottom:4px;width:7px;height:7px;border:2px solid #d9edff;border-radius:50%}
-.phone-shape span{font-size:30px;transform:rotate(0deg)}
-.rotate-gate .rotate-rsvp{background:linear-gradient(#ffe974,#ffcd36);border:0;color:#163c80;padding:12px 19px;border-radius:99px;box-shadow:0 5px #aa7f1b;font-size:15px;font-weight:900;min-height:46px}
-.rotate-gate .rotate-note{font-size:12px;color:#cfdef5}
-@keyframes turnPhone{0%,15%{transform:rotate(0)}45%,78%{transform:rotate(90deg)}100%{transform:rotate(0)}}
-@media screen and (max-width:900px) and (orientation:portrait){.rotate-gate{display:flex}body.rsvp-open .rotate-gate{display:none}}
-@media (prefers-reduced-motion:reduce){.phone-shape{animation:none;transform:rotate(90deg)}}
+/* Integrated three-dimensional Poké Ball — grounded in the video rather than UI chrome. */
+.top,.details,.skip,.hint{display:none!important}
+.shade{background:none}
+.video-shell{isolation:isolate}
+.scene-ball{position:absolute;z-index:5;left:54%;bottom:7.2%;width:clamp(54px,7.2vw,100px);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;opacity:0;perspective:700px}
+.scene-ball.visible{opacity:1;pointer-events:auto}
+.ball-shadow{position:absolute;left:9%;right:9%;bottom:-10%;height:17%;background:rgba(7,13,20,.67);border-radius:50%;filter:blur(5px);transform:scale(.3);opacity:0;pointer-events:none}
+.scene-ball.visible .ball-shadow{animation:shadowLand 2.25s cubic-bezier(.24,.55,.35,1) forwards}
+.ball-jumper{position:relative;width:100%;height:100%;transform:translate3d(0,-170vh,0) scale(.7);transform-origin:50% 94%}
+.scene-ball.visible .ball-jumper{animation:bounceLand 2.25s both}
+.ball{position:relative;display:block;margin:0;width:100%;height:100%;border:2px solid #121e2d;border-radius:50%;padding:0;overflow:hidden;isolation:isolate;cursor:pointer;box-shadow:inset -15px -13px 21px #0814268c,inset 7px 9px 12px #fff6,2px 8px 9px #07122288;transform:rotate(-32deg);transition:filter .2s}
+.ball:hover{scale:1;filter:brightness(1.12)}
+.ball:active{filter:brightness(.9)}
+.scene-ball.visible .ball{animation:ballTumble 2.25s both}
+.ball:before{content:"";position:absolute;inset:0;z-index:-2;border-radius:50%;background:linear-gradient(to bottom,#ff9290 0%,#fa4b52 27%,#d62739 46%,#131e2b 47%,#111b25 54%,#f8fcff 55%,#e3edfb 75%,#a9bed5 100%)}
+.ball:after{content:"";position:absolute;top:46%;left:0;width:100%;height:9%;background:#111927;transform:none;border-radius:0;box-shadow:none}
+.ball-button{position:absolute;z-index:2;top:50%;left:50%;width:31%;height:31%;border-radius:50%;transform:translate(-50%,-50%);border:clamp(4px,.65vw,8px) solid #14212c;background:radial-gradient(circle at 35% 30%,#fff 0%,#e8f4ff 43%,#9caec4 100%);box-shadow:0 2px 4px #0009,inset 0 0 0 2px #e0ecff}
+.ball-gloss{position:absolute;z-index:3;pointer-events:none;top:8%;left:15%;width:37%;height:18%;border-radius:50%;transform:rotate(-27deg);background:radial-gradient(ellipse,#ffffffa8,transparent 72%);filter:blur(2px)}
+.ball span{position:absolute;z-index:4;left:50%;top:76%;transform:translate(-50%,-50%) rotate(-5deg);opacity:0;color:#ffe441;font-size:clamp(13px,1.8vw,23px);font-weight:1000;letter-spacing:-.06em;-webkit-text-stroke:1.1px #214a9c;paint-order:stroke fill;text-shadow:1px 2px #132b61;white-space:nowrap}
+.scene-ball.visible .ball span{animation:ballLabel .5s 2.14s forwards}
+@keyframes bounceLand{
+0%{transform:translate3d(-48vw,-80vh,0) scale(.45,.55);animation-timing-function:cubic-bezier(.45,0,.9,.55)}
+47%{transform:translate3d(0,0,0) scale(1.13,.80);animation-timing-function:cubic-bezier(.12,.7,.2,1)}
+57%{transform:translate3d(0,-58px,0) scale(.94,1.06);animation-timing-function:cubic-bezier(.35,0,.8,.6)}
+70%{transform:translate3d(0,0,0) scale(1.06,.91);animation-timing-function:cubic-bezier(.12,.7,.25,1)}
+77%{transform:translate3d(0,-17px,0) scale(.98,1.02)}
+87%{transform:translate3d(0,0,0) scale(1.02,.97)}
+100%{transform:translate3d(0,0,0) scale(1)}}
+@keyframes ballTumble{0%{transform:rotate(-390deg)}47%{transform:rotate(-49deg)}70%{transform:rotate(20deg)}87%{transform:rotate(-10deg)}100%{transform:rotate(0deg)}}
+@keyframes shadowLand{0%{opacity:0;transform:scale(.25)}40%{opacity:.25;transform:scale(.8)}47%{opacity:.72;transform:scale(1.14)}57%{opacity:.29;transform:scale(.76)}70%{opacity:.72;transform:scale(1.05)}77%{opacity:.52;transform:scale(.9)}100%{opacity:.72;transform:scale(1)}}
+@keyframes ballLabel{from{opacity:0;transform:translate(-50%,-50%) rotate(-5deg) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) rotate(-5deg) scale(1)}}
+@media(max-width:900px){.scene-ball{width:clamp(47px,7.4vw,76px);left:54%;bottom:7%}.ball span{font-size:clamp(12px,1.7vw,18px)}.ball-shadow{filter:blur(3px)}}
+@media(max-aspect-ratio:7/9){.scene-ball{left:55%;bottom:7%;width:clamp(44px,9vw,72px)}}
+@media(prefers-reduced-motion:reduce){.scene-ball.visible .ball-jumper,.scene-ball.visible .ball,.scene-ball.visible .ball-shadow,.scene-ball.visible .ball span{animation:none;transform:none}.scene-ball.visible .ball-shadow{opacity:.7;transform:scale(1)}.scene-ball.visible .ball span{opacity:1;transform:translate(-50%,-50%) rotate(-5deg)}}
 </style></head>
-<body><main id="stage"><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div></div>
-<div class="launch-gate" id="launchGate"><h2>Ready for a Pokémon adventure?</h2><p>Maisy's birthday invitation is about to come to life.</p><button id="begin" type="button">TAP TO BEGIN</button><small>Opens fullscreen when your browser allows it.</small></div>
-<div class="rotate-gate" id="rotateGate" role="region" aria-label="Rotate your phone to watch the invitation">
-<div class="phone-turn" aria-hidden="true"><div class="phone-shape"><span>★</span></div></div>
-<h2>A Pokémon adventure awaits!</h2>
-<p>Turn your phone sideways to begin Maisy's birthday invitation.</p>
-<button type="button" class="rotate-rsvp" id="portraitRsvp">RSVP without rotating</button>
-<div class="rotate-note">The invitation will begin when your screen is in landscape.</div>
-</div>
-<div class="top">YOU'RE INVITED TO MAISY'S FIFTH BIRTHDAY!</div>
-<div class="footer"><div class="details">Saturday, January 9, 2027 · 1–3 PM · 6466 Central Ave</div><div class="ball-wrap" id="ballWrap"><button type="button" class="ball" id="open" aria-label="Open RSVP form"><span>RSVP</span></button></div><div class="hint">TAP THE POKÉ BALL</div></div>
-<button class="skip" id="skip" type="button">Skip to RSVP</button><div class="status" id="status" role="status" hidden></div></main>
+<body><main><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span>RSVP</span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div></div><div class="status" id="status" role="status" hidden></div></main>
 <div class="scrim" id="scrim" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
 <button class="close" type="button" id="close" aria-label="Close dialog">×</button><div id="formArea"><h1 id="dialogTitle">Join the party!</h1><p>Maisy is turning five! Tell us who's coming. You can update your RSVP later using the same names.</p>
 <form id="form"><label>Grown-up's name<input name="parent" id="parent" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
@@ -114,60 +91,19 @@ main{width:100vw;height:100dvh;min-height:0;overflow:hidden}
 // A blank URL leaves the RSVP as a non-submitting preview.
 const RSVP_FORM_URL='';
 const by=id=>document.getElementById(id),intro=by('intro'),loop=by('loop'),shell=by('shell');
-let revealed=false,loopStarted=false,previousFocus=null,started=false,lastLoopTime=0;
-const portraitPhone=()=>window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
-function syncOrientation(){
-  if(portraitPhone()){intro.pause();loop.pause();return;}
-  if(!started)return;
-  (loopStarted?loop:intro).play()?.catch(()=>{status('Tap the scene to resume the animation.');});
-}
-function tryFullscreen(){
-  if(document.fullscreenElement)return;
-  const element=by('stage');
-  try{
-    if(element.requestFullscreen){const result=element.requestFullscreen({navigationUI:'hide'});result?.catch?.(()=>{});}
-    else if(element.webkitRequestFullscreen)element.webkitRequestFullscreen();
-  }catch(e){}
-}
-function beginInvitation(){
-  if(started||portraitPhone())return;
-  started=true;
-  by('launchGate').hidden=true;
-  tryFullscreen();
-  intro.play()?.catch(()=>status('Tap the scene to start the animation.'));
-}
-by('begin').addEventListener('click',beginInvitation);
-function reveal(){if(revealed)return;revealed=true;by('ballWrap').classList.add('visible');by('skip').hidden=true;}
+let revealed=false,loopStarted=false,previousFocus=null,lastLoopTime=0;
+function reveal(){if(revealed)return;revealed=true;by('ballWrap').classList.add('visible');}
 function status(s){by('status').textContent=s;by('status').hidden=false;}
-function startLoop(){
-  if(loopStarted)return;
-  loopStarted=true;
-  lastLoopTime=0;
-  loop.currentTime=0;
-  const p=loop.play();
-  const switchNow=()=>{shell.classList.add('play-loop');intro.pause();};
-  if(p?.then)p.then(switchNow).catch(()=>status('Tap the video to continue.'));
-  else switchNow();
-}
-// A timed delay can reveal the RSVP while the video is paused in portrait.
-// Detect the first real loop wrap instead, after one complete playback.
-loop.addEventListener('timeupdate',()=>{
-  if(!loopStarted||revealed)return;
-  const now=loop.currentTime;
-  if(lastLoopTime>1&&now<lastLoopTime-0.5)reveal();
-  lastLoopTime=now;
-});
+function startLoop(){if(loopStarted)return;loopStarted=true;loop.currentTime=0;lastLoopTime=0;const p=loop.play();const switchNow=()=>{shell.classList.add('play-loop');intro.pause();};if(p?.then)p.then(switchNow).catch(()=>status('Tap the scene to continue the animation.'));else switchNow();}
+loop.addEventListener('timeupdate',()=>{if(!loopStarted||revealed)return;const now=loop.currentTime;if(lastLoopTime>1&&now<lastLoopTime-.45)reveal();lastLoopTime=now;});
 intro.addEventListener('ended',startLoop);
 intro.addEventListener('error',()=>{status('Opening animation is not available yet. RSVP preview is accessible.');reveal()});
 loop.addEventListener('error',()=>{status('Loop animation is not available yet. RSVP preview is accessible.');reveal()});
-syncOrientation();
-window.addEventListener('orientationchange',()=>setTimeout(syncOrientation,140));
-window.addEventListener('resize',syncOrientation);
-by('portraitRsvp').addEventListener('click',openDialog);
-shell.addEventListener('click',()=>{if(portraitPhone())return;if(!started){beginInvitation();return;}tryFullscreen();(loopStarted?loop:intro).play().catch(()=>{})});
-by('skip').addEventListener('click',reveal);
-function openDialog(){document.body.classList.add('rsvp-open');previousFocus=document.activeElement;by('scrim').classList.add('open');by('scrim').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';by('parent').focus();}
-function closeDialog(){document.body.classList.remove('rsvp-open');by('scrim').classList.remove('open');by('scrim').setAttribute('aria-hidden','true');document.body.style.overflow='';(previousFocus||by('open')).focus();}
+intro.play()?.catch(()=>{status('Tap the scene to start the animation.');});
+shell.addEventListener('click',e=>{if(e.target.closest('#ballWrap'))return;(loopStarted?loop:intro).play().catch(()=>{})});
+
+function openDialog(){previousFocus=document.activeElement;by('scrim').classList.add('open');by('scrim').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';by('parent').focus();}
+function closeDialog(){by('scrim').classList.remove('open');by('scrim').setAttribute('aria-hidden','true');document.body.style.overflow='';(previousFocus||by('open')).focus();}
 by('open').addEventListener('click',openDialog);by('close').addEventListener('click',closeDialog);by('done').addEventListener('click',closeDialog);
 by('scrim').addEventListener('click',e=>{if(e.target===by('scrim'))closeDialog()});
 document.addEventListener('keydown',e=>{if(!by('scrim').classList.contains('open'))return;if(e.key==='Escape')closeDialog();if(e.key==='Tab'){const els=[...by('scrim').querySelectorAll('button:not([disabled]),input:not([disabled])')].filter(el=>el.offsetParent!==null);if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0]?.focus()}}});
