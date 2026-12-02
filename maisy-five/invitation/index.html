@@ -57,7 +57,7 @@ main:before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(m
 label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{display:block;width:100%;font-size:16px;border:2px solid #b8c9e1;border-radius:11px;background:white;margin-top:6px;padding:12px;min-height:46px}
 .counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{font-size:12px!important;margin-top:-4px!important}.matches{background:white;border:1px solid #b8c9e1;max-height:150px;overflow:auto;border-radius:10px;margin:-8px 0 15px}.matches[hidden]{display:none}.matches button{display:block;width:100%;background:white;color:#1b3b72;text-align:left;border:0;border-bottom:1px solid #eee;padding:10px}.matches button:hover{background:#fff0b0}
 .send{border:0;background:linear-gradient(#ffe56a,#ffc62f);color:#163c80;font-weight:1000;width:100%;border-radius:12px;font-size:17px;padding:15px;box-shadow:0 4px #c68b1c}.send:disabled{opacity:.6}
-.notice{font-size:13px;margin-top:12px;line-height:1.5;color:#983344}.notice[hidden]{display:none}.confirm{display:none;text-align:center;padding:15px 0}.confirm.show{display:block}.confirm h2{color:#184da0}
+.notice{font-size:13px;margin-top:20px;line-height:1.5;color:#983344;font-weight:600}.notice[hidden]{display:none}.confirm{display:none;text-align:center;padding:15px 0}.confirm.show{display:block}.confirm h2{color:#184da0}
 @media(max-aspect-ratio:7/9){.footer{position:fixed;bottom:max(24px,env(safe-area-inset-bottom))}.top{position:fixed;top:max(16px,env(safe-area-inset-top))}.video-shell{width:100%;aspect-ratio:16/9}.ball-wrap{height:110px}.ball{height:100px;width:100px}.ball span{font-size:28px}.skip{position:fixed;bottom:8px}}
 @media(prefers-reduced-motion:reduce){.ball-wrap.visible,.ball-wrap.visible .ball,.ball-wrap.visible .ball span{animation:none;transform:none}.ball-wrap.visible{opacity:1}}
 
@@ -304,33 +304,35 @@ by('form').addEventListener('submit',async e=>{
   notice.textContent='RSVP submissions are temporarily unavailable. Please contact the host.';notice.hidden=false;return;
  }
  send.disabled=true;send.textContent='Saving RSVP…';notice.textContent='Saving your RSVP…';notice.hidden=false;
- let transportFrame;
  try{
+  // Cross-origin Google Apps Script pages cannot be reliably loaded in mobile iframes.
+  // A no-CORS fetch sends the POST without embedding a Google page or requiring a Google login.
+  // We do NOT treat an opaque fetch response as proof of saving; only the server receipt counts.
   const receipt=crypto.randomUUID().replace(/-/g,'');
-  transportFrame=document.createElement('iframe');
-  transportFrame.name='rsvp_transport_'+receipt;
-  transportFrame.style.display='none';
-  transportFrame.setAttribute('aria-hidden','true');
-  document.body.append(transportFrame);
-  const transport=document.createElement('form');
-  transport.method='POST';transport.action=RSVP_FORM_URL;transport.target=transportFrame.name;
-  transport.style.display='none';
-  for(const [key,value] of Object.entries({...data,receipt})){
-   const field=document.createElement('input');field.type='hidden';field.name=key;field.value=String(value);transport.append(field);
-  }
-  document.body.append(transport);transport.submit();transport.remove();
+  const controller=new AbortController();
+  const abortTimer=setTimeout(()=>controller.abort(),20000);
+  let transportFailed=false;
+  try{
+   await fetch(RSVP_FORM_URL,{
+    method:'POST',mode:'no-cors',credentials:'omit',
+    body:new URLSearchParams({...data,receipt}),
+    signal:controller.signal
+   });
+  }catch(_err){transportFailed=true}
+  finally{clearTimeout(abortTimer)}
   const saved=await verifyReceipt(receipt);
   if(saved){
    by('formArea').style.display='none';by('confirm').classList.add('show');
    by('done').focus();
   }else{
-   notice.textContent='We could not confirm your RSVP was saved. Please try again or contact the host.';
+   notice.textContent=transportFailed
+    ? 'The connection may have failed. Your RSVP is not confirmed. Please contact the host before trying again.'
+    : 'We couldn’t confirm whether your RSVP was saved. Please contact the host before submitting again.';
   }
  }catch(err){
-  notice.textContent='Could not confirm your RSVP. Please try again or contact the host.';
+  notice.textContent='We couldn’t confirm whether your RSVP was saved. Please contact the host before submitting again.';
  }finally{
   send.disabled=false;send.textContent='Count us in!';
-  if(transportFrame)setTimeout(()=>transportFrame.remove(),15000);
  }
 });
 
