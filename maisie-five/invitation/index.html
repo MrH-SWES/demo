@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071934"><meta name="robots" content="noindex,nofollow,noarchive">
 <title>Maisy's Fifth Birthday — You're Invited!</title>
+<link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+<link href="https://fonts.cdnfonts.com/css/pok" rel="stylesheet">
 <style>
 :root{--blue:#184da0;--gold:#ffdd42;--dark:#071832}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Arial,sans-serif}body{background:#071832;color:white}
@@ -93,8 +95,35 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 }
 .scene-ball .ball-gloss{top:6%;left:14%;width:48%;height:21%;background:radial-gradient(ellipse,#ffffff87,transparent 72%);filter:blur(4px)}
 .scene-ball .ball span{top:77%;color:#ffe23c;text-shadow:1px 2px #15346e}
+
+/* Larger foreground prop, with the lettering of the supplied Pokémon reference. */
+.scene-ball{width:clamp(118px,13.3vw,190px);left:54%;bottom:3.8%}
+.scene-ball .ball span{
+  top:78%;
+  display:flex;align-items:baseline;justify-content:center;
+  font-family:'Pokemon Solid','Arial Black',Impact,sans-serif;
+  font-size:clamp(29px,3.1vw,45px);
+  font-weight:400;line-height:1;letter-spacing:-.055em;
+  color:#ffcc05;-webkit-text-stroke:clamp(2px,.25vw,3.2px) #1d4d96;
+  paint-order:stroke fill;
+  text-shadow:1px 3px 0 #123a83,0 3px 4px #0008;
+  white-space:nowrap;
+}
+.scene-ball .ball span b{display:inline-block;font-weight:inherit;position:relative;transform-origin:50% 80%}
+.scene-ball .ball span b:nth-child(1){transform:rotate(-7deg) translateY(-3px)}
+.scene-ball .ball span b:nth-child(2){transform:rotate(5deg) translateY(1px)}
+.scene-ball .ball span b:nth-child(3){transform:rotate(-5deg) translateY(0)}
+.scene-ball .ball span b:nth-child(4){transform:rotate(6deg) translateY(-2px)}
+@media(max-width:900px){
+  .scene-ball{width:clamp(98px,13.5vw,140px);left:54%;bottom:3.5%}
+  .scene-ball .ball span{font-size:clamp(23px,3.3vw,32px);-webkit-text-stroke:2px #1d4d96}
+}
+@media(max-aspect-ratio:7/9){
+  .scene-ball{width:clamp(88px,19vw,120px);left:53%;bottom:4%}
+  .scene-ball .ball span{font-size:clamp(21px,5vw,31px)}
+}
 </style></head>
-<body><main><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span>RSVP</span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div></div><div class="status" id="status" role="status" hidden></div></main>
+<body><main><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span aria-hidden="true"><b>R</b><b>S</b><b>V</b><b>P</b></span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div></div><div class="status" id="status" role="status" hidden></div></main>
 <div class="scrim" id="scrim" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
 <button class="close" type="button" id="close" aria-label="Close dialog">×</button><div id="formArea"><h1 id="dialogTitle">Join the party!</h1><p>Maisy is turning five! Tell us who's coming. You can update your RSVP later using the same names.</p>
 <form id="form"><label>Grown-up's name<input name="parent" id="parent" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
