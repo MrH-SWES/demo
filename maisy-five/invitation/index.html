@@ -208,9 +208,9 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 .rsvp-frame{display:none;width:100%;height:min(75dvh,660px);min-height:380px;border:0;background:#102b60;border-radius:14px}
 .scrim.connected .dialog{padding:10px;width:min(520px,100%);background:#102b60;border-color:#2354a6}
 .scrim.connected #formArea,.scrim.connected #confirm{display:none!important}
-.scrim.connected .rsvp-frame{display:block}
+.scrim.connected .rsvp-frame{display:none}.rsvp-launch{display:none;padding:34px 22px 26px;text-align:center;color:#fff}.scrim.connected .rsvp-launch{display:block}.rsvp-launch h2{font-size:clamp(24px,5vw,34px);margin:5px 0 12px;color:#ffdd42}.rsvp-launch p{font-size:16px;line-height:1.6;margin:9px auto;max-width:390px}.rsvp-launch .launch-address{color:#e9f0ff;font-weight:750}.rsvp-launch .launch-button{display:block;margin:25px auto 12px;max-width:340px;padding:16px 20px;border-radius:16px;background:#ffdd42;color:#173c83;font-weight:900;font-size:22px;text-decoration:none;box-shadow:0 6px 0 #bf9517}.rsvp-launch .launch-button:active{transform:translateY(3px);box-shadow:0 3px 0 #bf9517}.rsvp-launch small{display:block;color:#cddcf5;margin-top:15px;line-height:1.4}
 .scrim.connected .close{z-index:4;top:12px;right:12px;box-shadow:0 2px 9px #0007}
-.scrim.connected .rsvp-alt{display:block}
+.scrim.connected .rsvp-alt{display:none}
 .rsvp-alt{display:none;text-align:center;padding:8px 42px 4px;color:#e6f0ff;font-size:12px}
 .rsvp-alt a{color:#ffdb43}
 </style></head>
@@ -222,7 +222,7 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 <div class="counts"><label>How many grown-ups?<input type="number" name="adults" min="0" max="20" value="1" required></label><label>How many kids?<input type="number" name="children" min="0" max="20" value="1" required></label></div>
 <p class="note">Include yourself and your child in the totals.</p><label>Favorite Pokémon<input name="pokemon" id="pokemon" maxlength="80"  autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches"></label>
 <div class="matches" id="matches" role="listbox" hidden></div><button type="submit" class="send" id="send">Count us in!</button><p class="notice" id="notice" role="status" hidden></p></form></div>
-<iframe class="rsvp-frame" id="rsvpFrame" title="Maisy's birthday RSVP form" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-write"></iframe><div class="rsvp-alt" id="rsvpAlt">Having trouble with the form? <a id="rsvpExternal" target="_blank" rel="noopener noreferrer">Open RSVP separately</a></div>
+<section class="rsvp-launch" id="rsvpLaunch"><h2>Join Maisy’s party!</h2><p>Saturday, January 9, 2027 · 1–3 PM</p><p class="launch-address">6466 Central Ave<br>Clinton, WA 98236</p><a class="launch-button" id="rsvpLaunchButton" target="_blank" rel="noopener noreferrer">RSVP here!</a><small>The RSVP form opens in a new tab so it works reliably on phones.</small></section><iframe class="rsvp-frame" id="rsvpFrame" title="Maisy's birthday RSVP form" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-write"></iframe><div class="rsvp-alt" id="rsvpAlt">Having trouble with the form? <a id="rsvpExternal" target="_blank" rel="noopener noreferrer">Open RSVP separately</a></div>
 <div id="confirm" class="confirm" role="status"><h2>You're on the guest list!</h2><p>We can't wait to celebrate on January 9!</p><button class="send" type="button" id="done">Back to the Pokémon</button></div></section></div>
 <script>
 'use strict';
@@ -247,7 +247,7 @@ function openDialog(){
  const isValid=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(url);
  by('scrim').classList.toggle('connected',isValid);
  if(isValid){
-   if(by('rsvpFrame').getAttribute('src')!==url)by('rsvpFrame').setAttribute('src',url);
+   by('rsvpFrame').removeAttribute('src'); by('rsvpLaunchButton').href=url;
    by('rsvpExternal').href=url;
  }else{
    by('rsvpFrame').removeAttribute('src');
