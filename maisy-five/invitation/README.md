@@ -1,29 +1,37 @@
-# Maisy's birthday invitation — GitHub Pages
+# Maisy's fifth birthday invitation — publishing and RSVP
 
-**Page:** https://mrh-swes.github.io/demo/maisie-five/invitation/
+**Live invitation:** https://mrh-swes.github.io/demo/maisy-five/invitation/
 
-This directory contains the GitHub Pages frontend. The previous date poll at `maisie-five/index.html` is unchanged.
+The webpage and all three video assets are in `maisy-five/invitation/`. The old misspelled path redirects here. The earlier date poll is retained independently.
 
-## To complete video hosting
-Upload these three binary files to **this directory's `media/` folder** on GitHub:
+## RSVP design
 
-- `intro.mp4` — copy `maisy_intro.mp4` (about 5.3 MB)
-- `loop.mp4` — copy `maisy_loop.mp4` (about 4.2 MB)
-- `poster.jpg` — supplied in the earlier preview ZIP
+The Poké Ball opens a dialog over the playing video. When `RSVP_FORM_URL` in `index.html` contains a deployed Google Apps Script **/exec** URL, the dialog embeds that collector's actual form. That form calls `google.script.run.submitRSVP`, and **only a successful server response** displays "You're on the guest list". An "Open RSVP separately" link provides a fallback if the browser blocks embedded Apps Script.
 
-GitHub Pages will serve them at `.../maisie-five/invitation/media/`. Do not upload the ZIP unchanged: unzip it first.
+Until an actual endpoint is configured, the dialog stays in clearly marked **preview mode** and cannot claim submissions were saved.
 
-## RSVP submission
-GitHub Pages cannot write privately to Google Sheets. Until the collector is deployed, the on-page RSVP is a **non-submitting preview** with a clear warning.
+The collector records: submitted at, parent/caregiver name, classmate name, number of adults, number of children, favorite Pokémon. Re-submitting the same pair of names updates the existing row. The original date-poll collector is not modified.
 
-The deployable backend lives in `collector/Code.gs` and `collector/Index.html`. In a *personal* Google account:
-1. Create a Google Apps Script project at https://script.google.com/home/projects/create.
-2. Paste Code.gs; create HTML file called `Index`, paste Index.html.
-3. Run `setup()` once and retain the private spreadsheet link from its log.
-4. Deploy as **Web app**, execute as **Me**, access **Anyone**.
-5. Copy the public `/exec` URL and edit `RSVP_FORM_URL` in this invitation's `index.html`.
-6. Confirm from an incognito mobile session that a sample response appears in the private spreadsheet and that resubmitting the same pair of names updates the row; delete the test row.
+## Deploy the RSVP collector
 
-Currently the static RSVP popup directs users to the separate Apps Script form on submission once configured; it does not silently mark a static-preview response successful. The invitation should **not be sent** before both video assets and collector are verified.
+This must be done while signed in to the **personal Google account that should own the private RSVP spreadsheet**:
 
-Note: The public repository includes the party location embedded in the video and HTML. A noindex directive is not access control.
+1. Open https://script.google.com/home/projects/create
+2. Paste `collector/Code.gs` into `Code.gs`.
+3. Add a new **HTML** file called `Index`; paste the contents of `collector/Index.html`.
+4. Save the project as `Maisy — birthday RSVP`.
+5. Select and run `setup` once. Authorize access. The execution log prints a **private spreadsheet link**; keep that link private.
+6. Deploy → New deployment → **Web app**. Choose **Execute as: Me** and **Who has access: Anyone**, then deploy. Copy the public URL ending in `/exec`.
+7. Open that `/exec` URL in a signed-out/incognito browser and make a synthetic RSVP. Verify the spreadsheet contains the correct data; submit again with the same names and changed count and verify the existing row updates. Delete the test response.
+8. Set `RSVP_FORM_URL` in `maisy-five/invitation/index.html` to that exact URL. Commit the change and check the live invitation on your phone: tap the ball, submit again with synthetic data, verify the Sheet, delete the test row.
+9. Test a phone browser that blocks third-party embeds; the dialog includes **Open RSVP separately** to use the same collector independently.
+
+**No spreadsheet ID, private spreadsheet link, or personal data belongs in this public repository.** The `/exec` web app URL is public by design.
+
+## Safety and operational notes
+
+GitHub Pages cannot directly write to a private Google Sheet. Its public frontend deliberately does not use an unverified client-side success message. Only the Apps Script collector has permission to save data.
+
+The party address is visible in the public video and HTML. `noindex` reduces indexing but is not access control. Share the invitation only with intended families.
+
+A code change to the Apps Script project generally requires deploying a **new version** of the web app via Manage deployments.
