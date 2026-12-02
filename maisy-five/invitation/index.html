@@ -206,13 +206,7 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 
 /* The Apps Script form runs inside the RSVP popup; video keeps playing. */
 .rsvp-frame{display:none;width:100%;height:min(75dvh,660px);min-height:380px;border:0;background:#102b60;border-radius:14px}
-.scrim.connected .dialog{padding:10px;width:min(520px,100%);background:#102b60;border-color:#2354a6}
-.scrim.connected #formArea,.scrim.connected #confirm{display:none!important}
-.scrim.connected .rsvp-frame{display:none}.rsvp-launch{display:none;padding:34px 22px 26px;text-align:center;color:#fff}.scrim.connected .rsvp-launch{display:block}.rsvp-launch h2{font-size:clamp(24px,5vw,34px);margin:5px 0 12px;color:#ffdd42}.rsvp-launch p{font-size:16px;line-height:1.6;margin:9px auto;max-width:390px}.rsvp-launch .launch-address{color:#e9f0ff;font-weight:750}.rsvp-launch .launch-button{display:block;margin:25px auto 12px;max-width:340px;padding:16px 20px;border-radius:16px;background:#ffdd42;color:#173c83;font-weight:900;font-size:22px;text-decoration:none;box-shadow:0 6px 0 #bf9517}.rsvp-launch .launch-button:active{transform:translateY(3px);box-shadow:0 3px 0 #bf9517}.rsvp-launch small{display:block;color:#cddcf5;margin-top:15px;line-height:1.4}
-.scrim.connected .close{z-index:4;top:12px;right:12px;box-shadow:0 2px 9px #0007}
-.scrim.connected .rsvp-alt{display:none}
-.rsvp-alt{display:none;text-align:center;padding:8px 42px 4px;color:#e6f0ff;font-size:12px}
-.rsvp-alt a{color:#ffdb43}
+
 </style></head>
 <body><main><header class="portrait-heading"><div class="eyebrow">You're invited!</div><h1>Maisy's 5th Birthday Party!</h1></header><div class="portrait-info"><div class="date">Saturday, January 9, 2027</div><div class="time">1:00–3:00 PM</div><div class="address">6466 Central Ave, Clinton, WA 98236</div></div><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span aria-hidden="true"><b>R</b><b>S</b><b>V</b><b>P</b></span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div></div><div class="status" id="status" role="status" hidden></div></main>
 <div class="scrim" id="scrim" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
@@ -222,12 +216,10 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 <div class="counts"><label>How many grown-ups?<input type="number" name="adults" min="0" max="20" value="1" required></label><label>How many kids?<input type="number" name="children" min="0" max="20" value="1" required></label></div>
 <p class="note">Include yourself and your child in the totals.</p><label>Favorite Pokémon<input name="pokemon" id="pokemon" maxlength="80"  autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches"></label>
 <div class="matches" id="matches" role="listbox" hidden></div><button type="submit" class="send" id="send">Count us in!</button><p class="notice" id="notice" role="status" hidden></p></form></div>
-<section class="rsvp-launch" id="rsvpLaunch"><h2>Join Maisy’s party!</h2><p>Saturday, January 9, 2027 · 1–3 PM</p><p class="launch-address">6466 Central Ave<br>Clinton, WA 98236</p><a class="launch-button" id="rsvpLaunchButton" target="_blank" rel="noopener noreferrer">RSVP here!</a><small>The RSVP form opens in a new tab so it works reliably on phones.</small></section><iframe class="rsvp-frame" id="rsvpFrame" title="Maisy's birthday RSVP form" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-write"></iframe><div class="rsvp-alt" id="rsvpAlt">Having trouble with the form? <a id="rsvpExternal" target="_blank" rel="noopener noreferrer">Open RSVP separately</a></div>
 <div id="confirm" class="confirm" role="status"><h2>You're on the guest list!</h2><p>We can't wait to celebrate on January 9!</p><button class="send" type="button" id="done">Back to the Pokémon</button></div></section></div>
 <script>
 'use strict';
-// Configure the published Apps Script invitation form URL after deployment.
-// A blank URL leaves the RSVP as a non-submitting preview.
+// The custom invitation form posts directly to this published Apps Script backend.
 const RSVP_FORM_URL='https://script.google.com/macros/s/AKfycbw5ThL8CYFGUMNPebEGknnhqcqO1-vbHzxMxou0dIVQB_EeMH2ZmFSSXPmzT4LZa3ZI/exec'; // Deployed and tested RSVP collector.
 const by=id=>document.getElementById(id),intro=by('intro'),loop=by('loop'),shell=by('shell');
 let revealed=false,loopStarted=false,previousFocus=null,lastLoopTime=0;
@@ -243,19 +235,13 @@ shell.addEventListener('click',e=>{if(e.target.closest('#ballWrap'))return;(loop
 
 function openDialog(){
  previousFocus=document.activeElement;
- const url=RSVP_FORM_URL.trim();
- const isValid=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(url);
- by('scrim').classList.toggle('connected',isValid);
- if(isValid){
-   by('rsvpFrame').removeAttribute('src'); by('rsvpLaunchButton').href=url;
-   by('rsvpExternal').href=url;
- }else{
-   by('rsvpFrame').removeAttribute('src');
- }
+ by('formArea').style.display='';
+ by('confirm').classList.remove('show');
+ by('notice').hidden=true;
  by('scrim').classList.add('open');
  by('scrim').setAttribute('aria-hidden','false');
  document.body.style.overflow='hidden';
- (isValid?by('close'):by('parent')).focus();
+ by('parent').focus();
 }
 function closeDialog(){by('scrim').classList.remove('connected');by('scrim').classList.remove('open');by('scrim').setAttribute('aria-hidden','true');document.body.style.overflow='';(previousFocus||by('open')).focus();}
 by('open').addEventListener('click',openDialog);by('close').addEventListener('click',closeDialog);by('done').addEventListener('click',closeDialog);
@@ -265,5 +251,75 @@ const common='Pikachu,Charizard,Squirtle,Bulbasaur,Ivysaur,Venusaur,Charmander,C
 fetch('https://pokeapi.co/api/v2/pokemon-species?limit=2000').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d?.results)names=[...new Set([...common,...d.results.map(p=>p.name.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' '))])] }).catch(()=>{});
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 by('pokemon').addEventListener('input',()=>{const q=norm(by('pokemon').value);by('matches').replaceChildren();by('matches').hidden=true;by('pokemon').setAttribute('aria-expanded','false');if(q.length<3)return;const options=[...names.filter(s=>norm(s).startsWith(q)),...names.filter(s=>!norm(s).startsWith(q)&&norm(s).includes(q))].slice(0,7);for(const name of options){const b=document.createElement('button');b.type='button';b.role='option';b.textContent=name;b.onclick=()=>{by('pokemon').value=name;by('matches').hidden=true;by('pokemon').setAttribute('aria-expanded','false');by('pokemon').focus()};by('matches').append(b)}by('matches').hidden=!options.length;by('pokemon').setAttribute('aria-expanded',String(!!options.length))});
-by('form').addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(by('form')));const a=Number(data.adults),c=Number(data.children);if(!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>20||c>20||a+c<1){by('notice').textContent='Please check your attendance counts.';by('notice').hidden=false;return}by('notice').textContent='This is a preview only. The RSVP collector has not been deployed yet, so no response was saved.';by('notice').hidden=false;return});
+// Submit directly from this custom RSVP popup; Google Sheets is only the private backend.
+// The hidden cross-origin POST carries the form data; a separate one-time JSONP receipt
+// confirms the server actually saved it before we show a success message.
+async function verifyReceipt(receipt){
+ const cb='rsvpReceipt_'+receipt;
+ for(let attempt=0;attempt<13;attempt++){
+  const confirmed=await new Promise(resolve=>{
+   const script=document.createElement('script');
+   let settled=false;
+   const finish=saved=>{
+    if(settled)return;
+    settled=true;
+    clearTimeout(timeout);
+    script.remove();
+    delete window[cb];
+    resolve(saved===true);
+   };
+   window[cb]=reply=>finish(reply&&reply.saved===true);
+   script.onerror=()=>finish(false);
+   const timeout=setTimeout(()=>finish(false),2100);
+   script.src=RSVP_FORM_URL+'?receipt='+encodeURIComponent(receipt)+'&callback='+encodeURIComponent(cb)+'&t='+Date.now();
+   document.head.append(script);
+  });
+  if(confirmed)return true;
+  await new Promise(resolve=>setTimeout(resolve,1000));
+ }
+ return false;
+}
+by('form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(by('form')));
+ const a=Number(data.adults),c=Number(data.children);
+ const notice=by('notice'),send=by('send');
+ const validURL=/^https:\\/\\/script\\.google\\.com\\/macros\\/s\\/[A-Za-z0-9_-]+\\/exec(?:\\?.*)?$/.test(RSVP_FORM_URL);
+ if(!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>20||c>20||a+c<1){
+  notice.textContent='Please check your attendance counts.';notice.hidden=false;return;
+ }
+ if(!validURL){
+  notice.textContent='RSVP submissions are temporarily unavailable. Please contact the host.';notice.hidden=false;return;
+ }
+ send.disabled=true;send.textContent='Saving RSVP…';notice.textContent='Saving your RSVP…';notice.hidden=false;
+ let transportFrame;
+ try{
+  const receipt=crypto.randomUUID().replace(/-/g,'');
+  transportFrame=document.createElement('iframe');
+  transportFrame.name='rsvp_transport_'+receipt;
+  transportFrame.style.display='none';
+  transportFrame.setAttribute('aria-hidden','true');
+  document.body.append(transportFrame);
+  const transport=document.createElement('form');
+  transport.method='POST';transport.action=RSVP_FORM_URL;transport.target=transportFrame.name;
+  transport.style.display='none';
+  for(const [key,value] of Object.entries({...data,receipt})){
+   const field=document.createElement('input');field.type='hidden';field.name=key;field.value=String(value);transport.append(field);
+  }
+  document.body.append(transport);transport.submit();transport.remove();
+  const saved=await verifyReceipt(receipt);
+  if(saved){
+   by('formArea').style.display='none';by('confirm').classList.add('show');
+   by('done').focus();
+  }else{
+   notice.textContent='We could not confirm your RSVP was saved. Please try again or contact the host.';
+  }
+ }catch(err){
+  notice.textContent='Could not confirm your RSVP. Please try again or contact the host.';
+ }finally{
+  send.disabled=false;send.textContent='Count us in!';
+  if(transportFrame)setTimeout(()=>transportFrame.remove(),15000);
+ }
+});
+
 </script></body></html>
