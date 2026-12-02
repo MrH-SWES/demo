@@ -228,7 +228,7 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 'use strict';
 // Configure the published Apps Script invitation form URL after deployment.
 // A blank URL leaves the RSVP as a non-submitting preview.
-const RSVP_FORM_URL=''; // Paste the deployed Google Apps Script /exec URL here after testing.
+const RSVP_FORM_URL='https://script.google.com/macros/s/AKfycbw5ThL8CYFGUMNPebEGknnhqcqO1-vbHzxMxou0dIVQB_EeMH2ZmFSSXPmzT4LZa3ZI/exec'; // Deployed and tested RSVP collector.
 const by=id=>document.getElementById(id),intro=by('intro'),loop=by('loop'),shell=by('shell');
 let revealed=false,loopStarted=false,previousFocus=null,lastLoopTime=0;
 function reveal(){if(revealed)return;revealed=true;by('ballWrap').classList.add('visible');}
