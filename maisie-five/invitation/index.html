@@ -41,6 +41,20 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 @media(max-aspect-ratio:7/9){.footer{position:fixed;bottom:max(24px,env(safe-area-inset-bottom))}.top{position:fixed;top:max(16px,env(safe-area-inset-top))}.video-shell{width:100%;aspect-ratio:16/9}.ball-wrap{height:110px}.ball{height:100px;width:100px}.ball span{font-size:28px}.skip{position:fixed;bottom:8px}}
 @media(prefers-reduced-motion:reduce){.ball-wrap.visible,.ball-wrap.visible .ball,.ball-wrap.visible .ball span{animation:none;transform:none}.ball-wrap.visible{opacity:1}}
 
+
+/* The marquee already contains all event details. Keep the video unobstructed. */
+.top,.details{display:none!important}
+.shade{background:linear-gradient(to bottom,transparent 78%,rgba(7,21,40,.24) 100%)}
+.footer{position:absolute;bottom:clamp(2px,1vh,9px);left:50%;right:auto;transform:translateX(-50%);width:105px;gap:0;z-index:4;pointer-events:none}
+.ball-wrap{position:relative;height:clamp(68px,10vw,94px);width:105px;display:flex;justify-content:center;align-items:center}
+.ball{flex:none;width:clamp(66px,9vw,88px);height:clamp(66px,9vw,88px);border-width:4px;box-shadow:inset -6px -5px 10px #0003,0 5px 11px #0009}
+.ball:after{border-width:5px;box-shadow:inset 0 0 0 3px #e1ecfa}
+.ball span{font-size:clamp(19px,2.35vw,25px);-webkit-text-stroke:1.5px #2356ad;text-shadow:1px 2px #142e6b}
+.hint{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;padding:3px 8px;letter-spacing:.08em}
+.ball-wrap.visible + .hint{opacity:0;pointer-events:none}
+@media(max-width:900px) and (orientation:landscape){.footer{bottom:3px}.ball-wrap{height:67px}.ball{width:63px;height:63px}.ball span{font-size:18px}.hint{display:none}}
+@media(max-aspect-ratio:7/9){.footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom))}.ball-wrap{height:76px;width:94px}.ball{width:74px;height:74px}.ball span{font-size:20px}}
+
 /* A deliberate landscape-first opening on phones; RSVP remains usable upright. */
 .rotate-gate{display:none;position:fixed;inset:0;z-index:12;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 28px;text-align:center;background:radial-gradient(circle at 50% 42%,#2858a3 0,#0c2855 48%,#06142e 100%);color:white;overflow-y:auto}
 .rotate-gate::before{content:"";position:absolute;inset:0;background:url(media/poster.jpg) center/cover;filter:blur(19px) brightness(.24);z-index:-1}
