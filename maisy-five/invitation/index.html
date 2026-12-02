@@ -267,27 +267,41 @@ by('pokemon').addEventListener('input',()=>{const q=norm(by('pokemon').value);by
 // The hidden cross-origin POST carries the form data; a separate one-time JSONP receipt
 // confirms the server actually saved it before we show a success message.
 async function verifyReceipt(receipt){
- const cb='rsvpReceipt_'+receipt;
- for(let attempt=0;attempt<13;attempt++){
+ // Google redirects Apps Script scripts through googleusercontent.com; on mobile
+ // these redirects can take several seconds. Keep callbacks alive after timeout.
+ await new Promise(resolve=>setTimeout(resolve,1500));
+ for(let attempt=0;attempt<5;attempt++){
+  const cb='rsvpReceipt_'+receipt+'_'+attempt;
   const confirmed=await new Promise(resolve=>{
    const script=document.createElement('script');
    let settled=false;
+   let timeout;
    const finish=saved=>{
     if(settled)return;
     settled=true;
     clearTimeout(timeout);
-    script.remove();
-    delete window[cb];
+    if(saved===true){
+     script.remove();
+     setTimeout(()=>{delete window[cb]},90000);
+    }
     resolve(saved===true);
    };
    window[cb]=reply=>finish(reply&&reply.saved===true);
    script.onerror=()=>finish(false);
-   const timeout=setTimeout(()=>finish(false),2100);
+   timeout=setTimeout(()=>finish(false),12000);
    script.src=RSVP_FORM_URL+'?receipt='+encodeURIComponent(receipt)+'&callback='+encodeURIComponent(cb)+'&t='+Date.now();
    document.head.append(script);
+   // Leave a harmless callback for delayed redirected replies, preventing
+   // "callback is not defined" errors in Chrome and Android WebView.
+   setTimeout(()=>{
+    if(!settled)finish(false);
+    window[cb]=()=>{};
+    script.remove();
+    setTimeout(()=>{delete window[cb]},60000);
+   },45000);
   });
   if(confirmed)return true;
-  await new Promise(resolve=>setTimeout(resolve,1000));
+  if(attempt<4)await new Promise(resolve=>setTimeout(resolve,900));
  }
  return false;
 }
