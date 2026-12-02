@@ -27,6 +27,9 @@ main{position:relative;display:grid;place-items:center;min-height:100svh;overflo
 main:before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(media/poster.jpg) center/cover no-repeat;filter:blur(32px) brightness(.44)}
 .video-shell{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;max-height:100svh;background:#142a40}
 .video-shell video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:block}
+.video-start{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #ffdd42;border-radius:999px;padding:13px 25px;background:#092658dc;color:white;font-size:16px;font-weight:850;box-shadow:0 5px 25px #0008;display:none}
+.video-shell.needs-tap .video-start{display:block}
+.video-shell.is-playing .video-start{display:none}
 #loop{visibility:hidden}.video-shell.play-loop #intro{visibility:hidden}.video-shell.play-loop #loop{visibility:visible}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#07152883,transparent 22%,transparent 65%,#071528bf)}
 .top{position:absolute;top:clamp(12px,3vw,25px);left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font-size:clamp(11px,2vw,17px);font-weight:900;letter-spacing:.045em;text-shadow:0 3px 9px #000;pointer-events:none}
@@ -208,7 +211,7 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 .rsvp-frame{display:none;width:100%;height:min(75dvh,660px);min-height:380px;border:0;background:#102b60;border-radius:14px}
 
 </style></head>
-<body><main><header class="portrait-heading"><div class="eyebrow">You're invited!</div><h1>Maisy's 5th Birthday Party!</h1></header><div class="portrait-info"><div class="date">Saturday, January 9, 2027</div><div class="time">1:00–3:00 PM</div><div class="address">6466 Central Ave, Clinton, WA 98236</div></div><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span aria-hidden="true"><b>R</b><b>S</b><b>V</b><b>P</b></span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div></div><div class="status" id="status" role="status" hidden></div></main>
+<body><main><header class="portrait-heading"><div class="eyebrow">You're invited!</div><h1>Maisy's 5th Birthday Party!</h1></header><div class="portrait-info"><div class="date">Saturday, January 9, 2027</div><div class="time">1:00–3:00 PM</div><div class="address">6466 Central Ave, Clinton, WA 98236</div></div><div class="video-shell" id="shell"><video id="intro" autoplay muted playsinline webkit-playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline webkit-playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span aria-hidden="true"><b>R</b><b>S</b><b>V</b><b>P</b></span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div><button class="video-start" type="button" id="videoStart" aria-label="Play invitation video">▶ Tap to play</button></div><div class="status" id="status" role="status" hidden></div></main>
 <div class="scrim" id="scrim" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
 <button class="close" type="button" id="close" aria-label="Close dialog">×</button><div id="formArea"><h1 id="dialogTitle">Join the party!</h1><p>Maisy is turning five! Tell us who's coming. You can update your RSVP later using the same names.</p><p class="party-address">6466 Central Ave, Clinton, WA 98236</p>
 <form id="form"><label>Grown-up's name<input name="parent" id="parent" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
@@ -230,7 +233,16 @@ function startLoop(){if(loopStarted)return;loopStarted=true;loop.currentTime=0;l
 intro.addEventListener('ended',startLoop);
 intro.addEventListener('error',()=>{status('Opening animation is not available yet. RSVP preview is accessible.');reveal()});
 loop.addEventListener('error',()=>{status('Loop animation is not available yet. RSVP preview is accessible.');reveal()});
-intro.play()?.catch(()=>{status('Tap the scene to start the animation.');});
+function attemptVideo(){
+ intro.muted=true;intro.setAttribute('muted','');intro.playsInline=true;
+ const p=intro.play();
+ if(p?.then)p.then(()=>{shell.classList.remove('needs-tap');shell.classList.add('is-playing')}).catch(()=>shell.classList.add('needs-tap'));
+}
+intro.addEventListener('playing',()=>{shell.classList.remove('needs-tap');shell.classList.add('is-playing')});
+intro.addEventListener('waiting',()=>shell.classList.remove('is-playing'));
+by('videoStart').addEventListener('click',()=>{shell.classList.remove('needs-tap');attemptVideo()});
+attemptVideo();
+setTimeout(()=>{if(!loopStarted && intro.paused && intro.readyState<3)shell.classList.add('needs-tap')},1600);
 shell.addEventListener('click',e=>{if(e.target.closest('#ballWrap'))return;(loopStarted?loop:intro).play().catch(()=>{})});
 
 function openDialog(){
