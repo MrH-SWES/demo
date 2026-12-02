@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071934"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>Maisy's Fifth Birthday — You're Invited!</title>
+<link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+<link href="https://fonts.cdnfonts.com/css/pok" rel="stylesheet">
+<style>
+:root{--blue:#184da0;--gold:#ffdd42;--dark:#071832}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Arial,sans-serif}body{background:#071832;color:white}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{position:relative;display:grid;place-items:center;min-height:100svh;overflow:hidden;isolation:isolate;background:#152d45}
+main:before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(media/poster.jpg) center/cover no-repeat;filter:blur(32px) brightness(.44)}
+.video-shell{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;max-height:100svh;background:#142a40}
+.video-shell video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:block}
+#loop{visibility:hidden}.video-shell.play-loop #intro{visibility:hidden}.video-shell.play-loop #loop{visibility:visible}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#07152883,transparent 22%,transparent 65%,#071528bf)}
+.top{position:absolute;top:clamp(12px,3vw,25px);left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font-size:clamp(11px,2vw,17px);font-weight:900;letter-spacing:.045em;text-shadow:0 3px 9px #000;pointer-events:none}
+.footer{position:absolute;bottom:clamp(14px,3vw,28px);left:0;right:0;display:grid;justify-items:center;gap:7px;z-index:4;pointer-events:none}
+.details{font-size:clamp(12px,1.65vw,16px);text-align:center;font-weight:800;text-shadow:0 2px 8px black}
+.ball-wrap{height:clamp(100px,16vw,166px);width:clamp(200px,27vw,270px);transform:translateX(-150vw);opacity:0;pointer-events:none}
+.ball-wrap.visible{pointer-events:auto;animation:rollIn 1.65s cubic-bezier(.17,.78,.22,1) both}
+.ball{position:relative;width:clamp(102px,15vw,148px);height:clamp(102px,15vw,148px);border:6px solid #111d2c;border-radius:50%;background:linear-gradient(#fa4853 0 45%,#18232e 45% 55%,#f3f8ff 55%);box-shadow:inset -11px -8px 14px #0003,0 12px 18px #0008;display:block;margin:auto;transition:scale .18s}
+.ball:hover{scale:1.07}.ball:before{content:"";position:absolute;inset:43% 0 46%;background:#121c2d}
+.ball:after{content:"";position:absolute;width:30%;aspect-ratio:1;border:8px solid #142032;border-radius:50%;background:white;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:inset 0 0 0 5px #e1ecfa}
+.ball-wrap.visible .ball{animation:spin 1.65s cubic-bezier(.17,.78,.22,1) both}
+.ball span{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);font-weight:1000;letter-spacing:-.05em;color:#ffe044;-webkit-text-stroke:2px #2356ad;paint-order:stroke fill;text-shadow:2px 3px #142e6b;font-size:clamp(27px,4vw,40px)}
+.ball-wrap.visible .ball span{animation:labelReveal .5s 1.4s both}
+.hint{opacity:0;font-size:11px;letter-spacing:.16em;font-weight:850;background:#071832aa;border-radius:20px;padding:5px 12px}
+.ball-wrap.visible + .hint{opacity:1;transition:opacity .35s 1.7s}
+@keyframes rollIn{0%{transform:translateX(-150vw);opacity:1}80%{transform:translateX(17px)}92%{transform:translateX(-6px)}100%{transform:translateX(0);opacity:1}}
+@keyframes spin{0%{transform:rotate(-870deg)}100%{transform:rotate(0)}}
+@keyframes labelReveal{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.skip{position:absolute;right:14px;bottom:14px;z-index:7;background:#071832d5;color:white;border:1px solid #fff9;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.skip[hidden]{display:none}.status{position:absolute;left:12px;bottom:14px;background:#071832dd;padding:10px;border-radius:10px;font-size:12px;max-width:min(320px,80vw);z-index:7}.status[hidden]{display:none}
+.scrim{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:#071832c4;backdrop-filter:blur(9px)}
+.scrim.open{display:flex}.dialog{background:linear-gradient(155deg,#fffdf4,#edf4ff);border:5px solid #2354a6;outline:4px solid #ffda43;color:#132d53;position:relative;width:min(470px,100%);max-height:92dvh;overflow-y:auto;border-radius:22px;padding:23px;box-shadow:0 24px 80px #000a}
+.dialog h1{font-size:clamp(27px,5vw,36px);margin:8px 32px 8px 0;color:#ffd13b;-webkit-text-stroke:1.5px #1b4b9b;text-shadow:2px 3px #142b61}
+.dialog p{color:#415679;line-height:1.45;margin:0 0 17px;font-size:14px}.close{position:absolute;right:10px;top:9px;border:0;background:#e5eefb;border-radius:50%;width:37px;height:37px;color:#19447e;font-size:23px}
+label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{display:block;width:100%;font-size:16px;border:2px solid #b8c9e1;border-radius:11px;background:white;margin-top:6px;padding:12px;min-height:46px}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{font-size:12px!important;margin-top:-4px!important}.matches{background:white;border:1px solid #b8c9e1;max-height:150px;overflow:auto;border-radius:10px;margin:-8px 0 15px}.matches[hidden]{display:none}.matches button{display:block;width:100%;background:white;color:#1b3b72;text-align:left;border:0;border-bottom:1px solid #eee;padding:10px}.matches button:hover{background:#fff0b0}
+.send{border:0;background:linear-gradient(#ffe56a,#ffc62f);color:#163c80;font-weight:1000;width:100%;border-radius:12px;font-size:17px;padding:15px;box-shadow:0 4px #c68b1c}.send:disabled{opacity:.6}
+.notice{font-size:13px;margin-top:12px;line-height:1.5;color:#983344}.notice[hidden]{display:none}.confirm{display:none;text-align:center;padding:15px 0}.confirm.show{display:block}.confirm h2{color:#184da0}
+@media(max-aspect-ratio:7/9){.footer{position:fixed;bottom:max(24px,env(safe-area-inset-bottom))}.top{position:fixed;top:max(16px,env(safe-area-inset-top))}.video-shell{width:100%;aspect-ratio:16/9}.ball-wrap{height:110px}.ball{height:100px;width:100px}.ball span{font-size:28px}.skip{position:fixed;bottom:8px}}
+@media(prefers-reduced-motion:reduce){.ball-wrap.visible,.ball-wrap.visible .ball,.ball-wrap.visible .ball span{animation:none;transform:none}.ball-wrap.visible{opacity:1}}
+
+/* Integrated three-dimensional Poké Ball — grounded in the video rather than UI chrome. */
+.top,.details,.skip,.hint{display:none!important}
+.shade{background:none}
+.video-shell{isolation:isolate}
+.scene-ball{position:absolute;z-index:5;left:54%;bottom:7.2%;width:clamp(54px,7.2vw,100px);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;opacity:0;perspective:700px}
+.scene-ball.visible{opacity:1;pointer-events:auto}
+.ball-shadow{position:absolute;left:9%;right:9%;bottom:-10%;height:17%;background:rgba(7,13,20,.67);border-radius:50%;filter:blur(5px);transform:scale(.3);opacity:0;pointer-events:none}
+.scene-ball.visible .ball-shadow{animation:shadowLand 2.25s cubic-bezier(.24,.55,.35,1) forwards}
+.ball-jumper{position:relative;width:100%;height:100%;transform:translate3d(0,-170vh,0) scale(.7);transform-origin:50% 94%}
+.scene-ball.visible .ball-jumper{animation:bounceLand 2.25s both}
+.ball{position:relative;display:block;margin:0;width:100%;height:100%;border:2px solid #121e2d;border-radius:50%;padding:0;overflow:hidden;isolation:isolate;cursor:pointer;background:linear-gradient(to bottom,#ff9290 0%,#fa4b52 27%,#d62739 46%,#131e2b 47%,#111b25 54%,#f8fcff 55%,#e3edfb 75%,#a9bed5 100%);box-shadow:inset -15px -13px 21px #0814268c,inset 7px 9px 12px #fff6,2px 8px 9px #07122288;transform:rotate(-32deg);transition:filter .2s}
+.ball:hover{scale:1;filter:brightness(1.12)}
+.ball:active{filter:brightness(.9)}
+.scene-ball.visible .ball{animation:ballTumble 2.25s both}
+.scene-ball .ball:before{content:none}
+.ball:after{content:"";position:absolute;top:46%;left:0;width:100%;height:9%;background:#111927;transform:none;border-radius:0;box-shadow:none}
+.ball-button{position:absolute;z-index:2;top:50%;left:50%;width:31%;height:31%;border-radius:50%;transform:translate(-50%,-50%);border:clamp(4px,.65vw,8px) solid #14212c;background:radial-gradient(circle at 35% 30%,#fff 0%,#e8f4ff 43%,#9caec4 100%);box-shadow:0 2px 4px #0009,inset 0 0 0 2px #e0ecff}
+.ball-gloss{position:absolute;z-index:3;pointer-events:none;top:8%;left:15%;width:37%;height:18%;border-radius:50%;transform:rotate(-27deg);background:radial-gradient(ellipse,#ffffffa8,transparent 72%);filter:blur(2px)}
+.ball span{position:absolute;z-index:4;left:50%;top:76%;transform:translate(-50%,-50%) rotate(-5deg);opacity:0;color:#ffe441;font-size:clamp(13px,1.8vw,23px);font-weight:1000;letter-spacing:-.06em;-webkit-text-stroke:1.1px #214a9c;paint-order:stroke fill;text-shadow:1px 2px #132b61;white-space:nowrap}
+.scene-ball.visible .ball span{animation:ballLabel .5s 2.14s forwards}
+@keyframes bounceLand{
+0%{transform:translate3d(-48vw,-80vh,0) scale(.45,.55);animation-timing-function:cubic-bezier(.45,0,.9,.55)}
+47%{transform:translate3d(0,0,0) scale(1.13,.80);animation-timing-function:cubic-bezier(.12,.7,.2,1)}
+57%{transform:translate3d(0,-58px,0) scale(.94,1.06);animation-timing-function:cubic-bezier(.35,0,.8,.6)}
+70%{transform:translate3d(0,0,0) scale(1.06,.91);animation-timing-function:cubic-bezier(.12,.7,.25,1)}
+77%{transform:translate3d(0,-17px,0) scale(.98,1.02)}
+87%{transform:translate3d(0,0,0) scale(1.02,.97)}
+100%{transform:translate3d(0,0,0) scale(1)}}
+@keyframes ballTumble{0%{transform:rotate(-390deg)}47%{transform:rotate(-49deg)}70%{transform:rotate(20deg)}87%{transform:rotate(-10deg)}100%{transform:rotate(0deg)}}
+@keyframes shadowLand{0%{opacity:0;transform:scale(.25)}40%{opacity:.25;transform:scale(.8)}47%{opacity:.72;transform:scale(1.14)}57%{opacity:.29;transform:scale(.76)}70%{opacity:.72;transform:scale(1.05)}77%{opacity:.52;transform:scale(.9)}100%{opacity:.72;transform:scale(1)}}
+@keyframes ballLabel{from{opacity:0;transform:translate(-50%,-50%) rotate(-5deg) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) rotate(-5deg) scale(1)}}
+@media(max-width:900px){.scene-ball{width:clamp(47px,7.4vw,76px);left:54%;bottom:7%}.ball span{font-size:clamp(12px,1.7vw,18px)}.ball-shadow{filter:blur(3px)}}
+@media(max-aspect-ratio:7/9){.scene-ball{left:55%;bottom:7%;width:clamp(44px,9vw,72px)}}
+@media(prefers-reduced-motion:reduce){.scene-ball.visible .ball-jumper,.scene-ball.visible .ball,.scene-ball.visible .ball-shadow,.scene-ball.visible .ball span{animation:none;transform:none}.scene-ball.visible .ball-shadow{opacity:.7;transform:scale(1)}.scene-ball.visible .ball span{opacity:1;transform:translate(-50%,-50%) rotate(-5deg)}}
+
+/* Pokémon GO reference: lacquer-red top, neutral white bottom, metallic catch. */
+.scene-ball .ball{
+  background:linear-gradient(to bottom,
+    #fc3739 0%,#e71119 17%,#dc0711 34%,#b9000a 48.3%,
+    #171717 48.5%,#101010 51.5%,
+    #ffffff 51.7%,#ffffff 68%,#f6f6f6 79%,#dbdcdf 93%,#bec1c6 100%);
+  border:2px solid #1b1b1b;
+  box-shadow:inset -11px -10px 15px #0004,inset 5px 8px 9px #ffffff57,0 6px 9px #0006;
+}
+.scene-ball .ball:after{top:48.5%;height:3%;background:#131313}
+.scene-ball .ball-button{
+  width:31%;height:31%;border:clamp(4px,.65vw,8px) solid #151515;
+  background:radial-gradient(circle at 35% 29%,#fafafa 0%,#e5e7eb 28%,#b3bbc4 63%,#7e8793 100%);
+  box-shadow:0 1px 3px #0009,inset 0 0 0 2px #e7ebef,inset -3px -3px 5px #7b8594;
+}
+.scene-ball .ball-gloss{top:6%;left:14%;width:48%;height:21%;background:radial-gradient(ellipse,#ffffff87,transparent 72%);filter:blur(4px)}
+.scene-ball .ball span{top:77%;color:#ffe23c;text-shadow:1px 2px #15346e}
+
+/* Larger foreground prop, with the lettering of the supplied Pokémon reference. */
+.scene-ball{width:clamp(118px,13.3vw,190px);left:54%;bottom:3.8%}
+.scene-ball .ball span{
+  top:78%;
+  display:flex;align-items:baseline;justify-content:center;
+  font-family:'Pokemon Solid','Arial Black',Impact,sans-serif;
+  font-size:clamp(29px,3.1vw,45px);
+  font-weight:400;line-height:1;letter-spacing:-.055em;
+  color:#ffcc05;-webkit-text-stroke:clamp(2px,.25vw,3.2px) #1d4d96;
+  paint-order:stroke fill;
+  text-shadow:1px 3px 0 #123a83,0 3px 4px #0008;
+  white-space:nowrap;
+}
+.scene-ball .ball span b{display:inline-block;font-weight:inherit;position:relative;transform-origin:50% 80%}
+.scene-ball .ball span b:nth-child(1){transform:rotate(-7deg) translateY(-3px)}
+.scene-ball .ball span b:nth-child(2){transform:rotate(5deg) translateY(1px)}
+.scene-ball .ball span b:nth-child(3){transform:rotate(-5deg) translateY(0)}
+.scene-ball .ball span b:nth-child(4){transform:rotate(6deg) translateY(-2px)}
+@media(max-width:900px){
+  .scene-ball{width:clamp(98px,13.5vw,140px);left:54%;bottom:3.5%}
+  .scene-ball .ball span{font-size:clamp(23px,3.3vw,32px);-webkit-text-stroke:2px #1d4d96}
+}
+@media(max-aspect-ratio:7/9){
+  .scene-ball{width:clamp(88px,19vw,120px);left:53%;bottom:4%}
+  .scene-ball .ball span{font-size:clamp(21px,5vw,31px)}
+}
+
+/* Ball enters with the loop and travels along the road before settling. */
+.scene-ball.visible{animation:streetTravel 2.7s cubic-bezier(.16,.61,.34,1) both}
+.scene-ball .ball-jumper{transform:translateY(0)}
+.scene-ball.visible .ball-jumper{animation:streetBounce 2.7s linear both}
+.scene-ball.visible .ball{animation:streetSpin 2.7s cubic-bezier(.16,.61,.34,1) both}
+.scene-ball.visible .ball-shadow{animation:streetShadow 2.7s linear both}
+.scene-ball.visible .ball span{animation:ballLabel .46s 2.64s both}
+@keyframes streetTravel{
+  0%{transform:translateX(calc(-100vw - 50%));opacity:1}
+  100%{transform:translateX(-50%);opacity:1}
+}
+@keyframes streetBounce{
+  0%{transform:translateY(-12px) scale(.88,1.03)}
+  18%{transform:translateY(-88px) scale(.96,1.03);animation-timing-function:ease-in}
+  35%{transform:translateY(0) scale(1.1,.86);animation-timing-function:ease-out}
+  49%{transform:translateY(-54px) scale(.98,1.03);animation-timing-function:ease-in}
+  64%{transform:translateY(0) scale(1.07,.9);animation-timing-function:ease-out}
+  75%{transform:translateY(-20px) scale(.99,1.02);animation-timing-function:ease-in}
+  87%{transform:translateY(0) scale(1.03,.97)}
+  100%{transform:translateY(0) scale(1)}
+}
+@keyframes streetSpin{
+  0%{transform:rotate(-780deg)}
+  35%{transform:rotate(-420deg)}
+  64%{transform:rotate(-170deg)}
+  87%{transform:rotate(-32deg)}
+  100%{transform:rotate(0)}
+}
+@keyframes streetShadow{
+  0%{opacity:.3;transform:scale(.6)}
+  18%{opacity:.18;transform:scale(.6)}
+  35%{opacity:.7;transform:scale(1.05)}
+  49%{opacity:.3;transform:scale(.75)}
+  64%{opacity:.72;transform:scale(1)}
+  75%{opacity:.48;transform:scale(.84)}
+  100%{opacity:.72;transform:scale(1)}
+}
+@media (prefers-reduced-motion:reduce){
+ .scene-ball.visible,.scene-ball.visible .ball-jumper,.scene-ball.visible .ball,.scene-ball.visible .ball-shadow,.scene-ball.visible .ball span{animation:none}
+ .scene-ball.visible{transform:translateX(-50%)}
+ .scene-ball.visible .ball-shadow{opacity:.7;transform:scale(1)}
+ .scene-ball.visible .ball span{opacity:1;transform:translate(-50%,-50%) rotate(-5deg)}
+}
+/* Final Poké Ball proportions: thin equatorial seam, not a broad stripe. */
+.scene-ball .ball{
+ background:linear-gradient(to bottom,
+ #ff4041 0%,#e71119 18%,#c90710 48.9%,
+ #141414 49.0%,#141414 51.0%,
+ #fff 51.1%,#fff 70%,#f6f6f7 86%,#d7d9dd 100%);
+}
+.scene-ball .ball:after{content:none!important}
+.scene-ball .ball-button{z-index:5}
+.scene-ball .ball span{z-index:6}
+/* The page has real room above and below a 16:9 video in portrait. */
+.portrait-heading,.portrait-info{display:none}
+@media(orientation:portrait){
+ .portrait-heading,.portrait-info{display:block;position:absolute;left:5%;right:5%;text-align:center;z-index:3;pointer-events:none}
+ .portrait-heading{top:20%;transform:translateY(-50%)}
+ .portrait-heading .eyebrow{font-size:clamp(11px,3vw,17px);font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#f2f6ff}
+ .portrait-heading h1{font-size:clamp(27px,8.3vw,50px);line-height:1.1;max-width:650px;margin:10px auto 0;color:#ffe148;text-shadow:0 3px 0 #204d9c,0 5px 12px #0009;-webkit-text-stroke:.7px #1c448e}
+ .portrait-info{bottom:18%;transform:translateY(50%)}
+ .portrait-info .date{font-size:clamp(20px,5.6vw,34px);font-weight:900;color:#ffdf4a;text-shadow:0 2px 9px #06142f}
+ .portrait-info .time{font-size:clamp(18px,4.6vw,29px);font-weight:800;margin-top:8px}
+ .portrait-info .address{font-size:clamp(17px,4.5vw,27px);font-weight:750;margin-top:10px;color:#eef4ff}
+}
+</style></head>
+<body><main><header class="portrait-heading"><div class="eyebrow">You're invited!</div><h1>Maisy's 5th Birthday Party!</h1></header><div class="portrait-info"><div class="date">Saturday, January 9, 2027</div><div class="time">1:00–3:00 PM</div><div class="address">6466 Central Ave</div></div><div class="video-shell" id="shell"><video id="intro" muted playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/intro.mp4" type="video/mp4"></video><video id="loop" muted playsinline preload="auto" loop aria-hidden="true"><source src="media/loop.mp4" type="video/mp4"></video><div class="shade"></div><div class="scene-ball" id="ballWrap"><div class="ball-shadow"></div><div class="ball-jumper"><button type="button" class="ball" id="open" aria-label="RSVP for Maisy's birthday"><span aria-hidden="true"><b>R</b><b>S</b><b>V</b><b>P</b></span><i class="ball-button" aria-hidden="true"></i><i class="ball-gloss" aria-hidden="true"></i></button></div></div></div><div class="status" id="status" role="status" hidden></div></main>
+<div class="scrim" id="scrim" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+<button class="close" type="button" id="close" aria-label="Close dialog">×</button><div id="formArea"><h1 id="dialogTitle">Join the party!</h1><p>Maisy is turning five! Tell us who's coming. You can update your RSVP later using the same names.</p>
+<form id="form"><label>Grown-up's name<input name="parent" id="parent" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
+<label>Classmate's name<input name="classmate" required maxlength="100" placeholder="Child's name"></label>
+<div class="counts"><label>How many grown-ups?<input type="number" name="adults" min="0" max="20" value="1" required></label><label>How many kids?<input type="number" name="children" min="0" max="20" value="1" required></label></div>
+<p class="note">Include yourself and your child in the totals.</p><label>Favorite Pokémon<input name="pokemon" id="pokemon" maxlength="80"  autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches"></label>
+<div class="matches" id="matches" role="listbox" hidden></div><button type="submit" class="send" id="send">Count us in!</button><p class="notice" id="notice" role="status" hidden></p></form></div>
+<div id="confirm" class="confirm" role="status"><h2>You're on the guest list!</h2><p>We can't wait to celebrate on January 9!</p><button class="send" type="button" id="done">Back to the Pokémon</button></div></section></div>
+<script>
+'use strict';
+// Configure the published Apps Script invitation form URL after deployment.
+// A blank URL leaves the RSVP as a non-submitting preview.
+const RSVP_FORM_URL='';
+const by=id=>document.getElementById(id),intro=by('intro'),loop=by('loop'),shell=by('shell');
+let revealed=false,loopStarted=false,previousFocus=null,lastLoopTime=0;
+function reveal(){if(revealed)return;revealed=true;by('ballWrap').classList.add('visible');}
+function status(s){by('status').textContent=s;by('status').hidden=false;}
+function startLoop(){if(loopStarted)return;loopStarted=true;loop.currentTime=0;lastLoopTime=0;const p=loop.play();const switchNow=()=>{shell.classList.add('play-loop');intro.pause();reveal();};if(p?.then)p.then(switchNow).catch(()=>status('Tap the scene to continue the animation.'));else switchNow();}
+
+intro.addEventListener('ended',startLoop);
+intro.addEventListener('error',()=>{status('Opening animation is not available yet. RSVP preview is accessible.');reveal()});
+loop.addEventListener('error',()=>{status('Loop animation is not available yet. RSVP preview is accessible.');reveal()});
+intro.play()?.catch(()=>{status('Tap the scene to start the animation.');});
+shell.addEventListener('click',e=>{if(e.target.closest('#ballWrap'))return;(loopStarted?loop:intro).play().catch(()=>{})});
+
+function openDialog(){previousFocus=document.activeElement;by('scrim').classList.add('open');by('scrim').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';by('parent').focus();}
+function closeDialog(){by('scrim').classList.remove('open');by('scrim').setAttribute('aria-hidden','true');document.body.style.overflow='';(previousFocus||by('open')).focus();}
+by('open').addEventListener('click',openDialog);by('close').addEventListener('click',closeDialog);by('done').addEventListener('click',closeDialog);
+by('scrim').addEventListener('click',e=>{if(e.target===by('scrim'))closeDialog()});
+document.addEventListener('keydown',e=>{if(!by('scrim').classList.contains('open'))return;if(e.key==='Escape')closeDialog();if(e.key==='Tab'){const els=[...by('scrim').querySelectorAll('button:not([disabled]),input:not([disabled])')].filter(el=>el.offsetParent!==null);if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0]?.focus()}}});
+const common='Pikachu,Charizard,Squirtle,Bulbasaur,Ivysaur,Venusaur,Charmander,Charmeleon,Wartortle,Blastoise,Eevee,Vaporeon,Jolteon,Flareon,Espeon,Umbreon,Leafeon,Glaceon,Sylveon,Pachirisu,Terapagos,Jigglypuff,Lapras,Galarian Moltres,Moltres,Articuno,Zapdos,Mew,Mewtwo,Snorlax,Gengar,Lucario,Dragonite,Greninja,Rayquaza,Garchomp,Ditto,Psyduck,Magikarp,Gyarados,Meowth,Onix,Growlithe,Rockruff,Togepi,Piplup,Chimchar,Turtwig,Oshawott,Snivy,Scorbunny,Sobble,Grookey,Quaxly,Fuecoco,Sprigatito,Rowlet,Litten,Popplio,Riolu,Axew,Shinx,Shaymin,Celebi,Lugia,Suicune,Koraidon,Miraidon,Meowscarada,Tinkaton,Pichu,Raichu,Vulpix,Clefairy'.split(',');let names=common;
+fetch('https://pokeapi.co/api/v2/pokemon-species?limit=2000').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d?.results)names=[...new Set([...common,...d.results.map(p=>p.name.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' '))])] }).catch(()=>{});
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+by('pokemon').addEventListener('input',()=>{const q=norm(by('pokemon').value);by('matches').replaceChildren();by('matches').hidden=true;by('pokemon').setAttribute('aria-expanded','false');if(q.length<3)return;const options=[...names.filter(s=>norm(s).startsWith(q)),...names.filter(s=>!norm(s).startsWith(q)&&norm(s).includes(q))].slice(0,7);for(const name of options){const b=document.createElement('button');b.type='button';b.role='option';b.textContent=name;b.onclick=()=>{by('pokemon').value=name;by('matches').hidden=true;by('pokemon').setAttribute('aria-expanded','false');by('pokemon').focus()};by('matches').append(b)}by('matches').hidden=!options.length;by('pokemon').setAttribute('aria-expanded',String(!!options.length))});
+by('form').addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(by('form')));const a=Number(data.adults),c=Number(data.children);if(!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>20||c>20||a+c<1){by('notice').textContent='Please check your attendance counts.';by('notice').hidden=false;return}if(!RSVP_FORM_URL){by('notice').textContent='This is the invitation preview. RSVP collection is not connected yet, so your answer has NOT been submitted.';by('notice').hidden=false;return}by('notice').textContent='For a confirmed RSVP, please complete the secure form that opens.';by('notice').hidden=false;window.open(RSVP_FORM_URL,'_blank','noopener,noreferrer')});
+</script></body></html>
