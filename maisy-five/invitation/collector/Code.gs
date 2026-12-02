@@ -20,7 +20,7 @@ function doGet(e){
   const saved=CacheService.getScriptCache().get('rsvp_'+id)==='saved';
   return ContentService.createTextOutput(cb+'('+JSON.stringify({saved:saved})+');').setMimeType(ContentService.MimeType.JAVASCRIPT);
  }
- return HtmlService.createHtmlOutputFromFile('Index').setTitle("Maisy's birthday RSVP").addMetaTag('viewport','width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+ return HtmlService.createHtmlOutputFromFile('Invitation').setTitle("Maisy's birthday RSVP").addMetaTag('viewport','width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 /** Browser-safe submission from the original GitHub Pages form (no iframe / no PII in query string). */
 function doPost(e){
