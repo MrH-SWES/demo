@@ -222,8 +222,7 @@ label{font-size:13px;font-weight:800;display:block;margin:0 0 13px}label input{d
 <div id="confirm" class="confirm" role="status"><h2>You're on the guest list!</h2><p>We can't wait to celebrate on January 9!</p><button class="send" type="button" id="done">Back to the Pokémon</button></div></section></div>
 <script>
 'use strict';
-// The custom invitation form posts directly to this published Apps Script backend.
-const RSVP_FORM_URL='https://script.google.com/macros/s/AKfycbw5ThL8CYFGUMNPebEGknnhqcqO1-vbHzxMxou0dIVQB_EeMH2ZmFSSXPmzT4LZa3ZI/exec'; // Deployed and tested RSVP collector.
+// Formspree receives RSVPs directly from the custom invitation popup.
 const by=id=>document.getElementById(id),intro=by('intro'),loop=by('loop'),shell=by('shell');
 let revealed=false,loopStarted=false,previousFocus=null,lastLoopTime=0;
 function reveal(){if(revealed)return;revealed=true;by('ballWrap').classList.add('visible');}
@@ -266,88 +265,50 @@ by('pokemon').addEventListener('input',()=>{const q=norm(by('pokemon').value);by
 // Submit directly from this custom RSVP popup; Google Sheets is only the private backend.
 // The hidden cross-origin POST carries the form data; a separate one-time JSONP receipt
 // confirms the server actually saved it before we show a success message.
-async function verifyReceipt(receipt){
- // Google redirects Apps Script scripts through googleusercontent.com; on mobile
- // these redirects can take several seconds. Keep callbacks alive after timeout.
- await new Promise(resolve=>setTimeout(resolve,1500));
- for(let attempt=0;attempt<5;attempt++){
-  const cb='rsvpReceipt_'+receipt+'_'+attempt;
-  const confirmed=await new Promise(resolve=>{
-   const script=document.createElement('script');
-   let settled=false;
-   let timeout;
-   const finish=saved=>{
-    if(settled)return;
-    settled=true;
-    clearTimeout(timeout);
-    if(saved===true){
-     script.remove();
-     setTimeout(()=>{delete window[cb]},90000);
-    }
-    resolve(saved===true);
-   };
-   window[cb]=reply=>finish(reply&&reply.saved===true);
-   script.onerror=()=>finish(false);
-   timeout=setTimeout(()=>finish(false),12000);
-   script.src=RSVP_FORM_URL+'?receipt='+encodeURIComponent(receipt)+'&callback='+encodeURIComponent(cb)+'&t='+Date.now();
-   document.head.append(script);
-   // Leave a harmless callback for delayed redirected replies, preventing
-   // "callback is not defined" errors in Chrome and Android WebView.
-   setTimeout(()=>{
-    if(!settled)finish(false);
-    window[cb]=()=>{};
-    script.remove();
-    setTimeout(()=>{delete window[cb]},60000);
-   },45000);
-  });
-  if(confirmed)return true;
-  if(attempt<4)await new Promise(resolve=>setTimeout(resolve,900));
- }
- return false;
-}
+// Set the Formspree endpoint supplied by the owner after creating the RSVP form.
+// Keep empty until then: the live invitation remains on the existing production branch.
+const FORMSPREE_ENDPOINT='';
 by('form').addEventListener('submit',async e=>{
  e.preventDefault();
  const data=Object.fromEntries(new FormData(by('form')));
  const a=Number(data.adults),c=Number(data.children);
  const notice=by('notice'),send=by('send');
- const validURL=RSVP_FORM_URL.startsWith('https://script.google.com/macros/s/') && RSVP_FORM_URL.includes('/exec');
  if(!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>20||c>20||a+c<1){
   notice.textContent='Please check your attendance counts.';notice.hidden=false;return;
  }
- if(!validURL){
-  notice.textContent='RSVP submissions are temporarily unavailable. Please contact the host.';notice.hidden=false;return;
+ if(!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(FORMSPREE_ENDPOINT)){
+  notice.textContent='RSVP collection is being set up. Please check back shortly.';notice.hidden=false;return;
  }
- send.disabled=true;send.textContent='Saving RSVP…';notice.textContent='Saving your RSVP…';notice.hidden=false;
+ if(send.disabled)return;
+ send.disabled=true;send.textContent='Saving RSVP…';
+ notice.textContent='Saving your RSVP…';notice.hidden=false;
  try{
-  // Cross-origin Google Apps Script pages cannot be reliably loaded in mobile iframes.
-  // A no-CORS fetch sends the POST without embedding a Google page or requiring a Google login.
-  // We do NOT treat an opaque fetch response as proof of saving; only the server receipt counts.
-  const receipt=crypto.randomUUID().replace(/-/g,'');
-  const controller=new AbortController();
-  const abortTimer=setTimeout(()=>controller.abort(),20000);
-  let transportFailed=false;
-  try{
-   await fetch(RSVP_FORM_URL,{
-    method:'POST',mode:'no-cors',credentials:'omit',
-    body:new URLSearchParams({...data,receipt}),
-    signal:controller.signal
-   });
-  }catch(_err){transportFailed=true}
-  finally{clearTimeout(abortTimer)}
-  const saved=await verifyReceipt(receipt);
-  if(saved){
-   by('formArea').style.display='none';by('confirm').classList.add('show');
+  const response=await fetch(FORMSPREE_ENDPOINT,{
+   method:'POST',
+   headers:{'Accept':'application/json','Content-Type':'application/json'},
+   body:JSON.stringify({
+    ...data,
+    _subject:"Maisy's fifth birthday RSVP",
+    source:"Maisy's Pokemon invitation"
+   })
+  });
+  if(response.ok){
+   by('formArea').style.display='none';
+   by('confirm').classList.add('show');
    by('done').focus();
   }else{
-   notice.textContent=transportFailed
-    ? 'The connection may have failed. Your RSVP is not confirmed. Please contact the host before trying again.'
-    : 'We couldn’t confirm whether your RSVP was saved. Please contact the host before submitting again.';
+   let message='';
+   try{
+    const body=await response.json();
+    if(Array.isArray(body.errors))message=body.errors.map(item=>item.message).filter(Boolean).join(' ');
+    else if(typeof body.error==='string')message=body.error;
+   }catch(_){}
+   notice.textContent=message||'We could not save your RSVP. Please try again.';
   }
- }catch(err){
-  notice.textContent='We couldn’t confirm whether your RSVP was saved. Please contact the host before submitting again.';
+ }catch(_err){
+  notice.textContent='Could not reach the RSVP collector. Please check your connection and try again.';
  }finally{
   send.disabled=false;send.textContent='Count us in!';
  }
 });
-
 </script></body></html>
