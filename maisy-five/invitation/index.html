@@ -267,7 +267,7 @@ by('pokemon').addEventListener('input',()=>{const q=norm(by('pokemon').value);by
 // confirms the server actually saved it before we show a success message.
 // Set the Formspree endpoint supplied by the owner after creating the RSVP form.
 // Keep empty until then: the live invitation remains on the existing production branch.
-const FORMSPREE_ENDPOINT='';
+const FORMSPREE_ENDPOINT='https://formspree.io/f/mzernndo';
 by('form').addEventListener('submit',async e=>{
  e.preventDefault();
  const data=Object.fromEntries(new FormData(by('form')));
