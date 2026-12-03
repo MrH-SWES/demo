@@ -285,12 +285,13 @@ by('form').addEventListener('submit',async e=>{
  try{
   const response=await fetch(FORMSPREE_ENDPOINT,{
    method:'POST',
-   headers:{'Accept':'application/json','Content-Type':'application/json'},
-   body:JSON.stringify({
-    ...data,
-    _subject:"Maisy's fifth birthday RSVP",
-    source:"Maisy's Pokemon invitation"
-   })
+   headers:{'Accept':'application/json'},
+   body:(()=>{
+    const payload=new FormData(by('form'));
+    payload.append('_subject',"Maisy's fifth birthday RSVP");
+    payload.append('source',"Maisy's Pokemon invitation");
+    return payload;
+   })()
   });
   if(response.ok){
    by('formArea').style.display='none';
